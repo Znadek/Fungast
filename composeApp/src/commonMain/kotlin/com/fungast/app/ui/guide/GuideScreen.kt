@@ -48,8 +48,9 @@ private val SECTIONS = listOf(
     GuideSection(
         Icons.Filled.AddLocationAlt,
         "Salvare un posto",
-        "Quando sei sul posto tocca \"Salva posto\": la posizione arriva dal GPS (all'aperto bastano " +
-            "pochi secondi). Dai un nome, scegli cosa si trova (anche più di una cosa) e, se vuoi, quanto se ne " +
+        "Quando sei sul posto tocca \"Salva posto\": la posizione arriva dal GPS e si aggiorna mentre ti " +
+            "muovi, finché non salvi. Controlla la precisione sotto le coordinate: se compare \"poco precisa\" " +
+            "aspetta qualche secondo all'aperto. Dai un nome, scegli cosa si trova (anche più di una cosa) e, se vuoi, quanto se ne " +
             "trova (poco, buono, abbondante), le date degli ultimi due ritrovamenti, delle foto e delle note.\n\n" +
             "Da casa puoi scegliere \"Link o coordinate\" e incollare un link di Google Maps o delle " +
             "coordinate. Oppure, in Google Maps, tieni premuto sul punto, tocca Condividi e scegli Fungast.\n\n" +

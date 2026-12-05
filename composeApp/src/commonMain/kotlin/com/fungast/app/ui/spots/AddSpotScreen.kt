@@ -124,22 +124,29 @@ fun AddSpotScreen(
         )
     }
     var locationState by remember { mutableStateOf<LocationState>(LocationState.Searching) }
+    // Bumped by "Riprova" to restart the GPS updates
+    var gpsAttempt by remember { mutableStateOf(0) }
     var linkText by rememberSaveable { mutableStateOf(initialLinkText.orEmpty()) }
     var linkState by remember { mutableStateOf<LinkState>(LinkState.Empty) }
     val scope = rememberCoroutineScope()
 
-    suspend fun locate() {
-        locationState = LocationState.Searching
-        locationState = when {
-            !locationProvider.requestPermission() -> LocationState.PermissionDenied
-            else -> locationProvider.currentLocation()?.let { LocationState.Found(it) }
-                ?: LocationState.Unavailable
+    // The position follows the user until saving: a single fix taken on opening is often a coarse
+    // network one, and the user may still be walking to the spot. Switching to the link stops the GPS.
+    LaunchedEffect(source, gpsAttempt) {
+        if (source != LocationSource.GPS) return@LaunchedEffect
+        if (!locationProvider.requestPermission()) {
+            locationState = LocationState.PermissionDenied
+            return@LaunchedEffect
         }
-    }
-
-    // Switching to the link cancels a GPS search still running
-    LaunchedEffect(source) {
-        if (source == LocationSource.GPS && locationState !is LocationState.Found) locate()
+        if (locationState !is LocationState.Found) locationState = LocationState.Searching
+        val timeout = launch {
+            delay(GPS_TIMEOUT_MS)
+            if (locationState == LocationState.Searching) locationState = LocationState.Unavailable
+        }
+        locationProvider.locationUpdates().collect { locationState = LocationState.Found(it) }
+        // The updates end at once when no provider is enabled
+        timeout.cancel()
+        if (locationState !is LocationState.Found) locationState = LocationState.Unavailable
     }
 
     LaunchedEffect(linkText) {
@@ -200,7 +207,7 @@ fun AddSpotScreen(
                 onSourceChange = { source = it },
                 savedPoint = savedPoint,
                 gpsState = locationState,
-                onRetry = { scope.launch { locate() } },
+                onRetry = { gpsAttempt++ },
                 linkText = linkText,
                 onLinkTextChange = { linkText = it },
                 linkState = linkState,
@@ -309,6 +316,12 @@ private sealed interface LinkState {
 
 private const val LINK_DEBOUNCE_MS = 400L
 
+/** Without a fix by then the user is told to check the GPS; the updates keep running anyway. */
+private const val GPS_TIMEOUT_MS = 60_000L
+
+/** Beyond this the fix is likely from Wi-Fi or cell towers, not the GPS. */
+private const val GOOD_ACCURACY_METERS = 30f
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LocationCard(
@@ -357,12 +370,27 @@ private fun GpsLocation(state: LocationState, onRetry: () -> Unit) {
             Text("Permesso di posizione negato. Concedilo per salvare il posto.")
         LocationState.Unavailable ->
             Text("Posizione non disponibile. Controlla che il GPS sia attivo e riprova all'aperto.")
-        is LocationState.Found -> FoundPoint(state.point)
+        is LocationState.Found -> {
+            FoundPoint(state.point)
+            val accuracy = state.point.accuracyMeters
+            if (accuracy == null || accuracy > GOOD_ACCURACY_METERS) {
+                Text(
+                    "Posizione poco precisa: aspetta qualche secondo, meglio all'aperto.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
+            Text(
+                "La posizione si aggiorna mentre ti muovi: salva quando sei sul posto.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
-    if (state != LocationState.Searching) {
+    if (state == LocationState.Unavailable || state == LocationState.PermissionDenied) {
         OutlinedButton(onClick = onRetry) {
             Icon(Icons.Filled.MyLocation, contentDescription = null, modifier = Modifier.size(18.dp))
-            Text("Aggiorna posizione", modifier = Modifier.padding(start = 8.dp))
+            Text("Riprova", modifier = Modifier.padding(start = 8.dp))
         }
     }
 }
