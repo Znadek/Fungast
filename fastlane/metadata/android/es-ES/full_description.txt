@@ -1,0 +1,27 @@
+Fungast es el cuaderno de tus sitios en el bosque: setas, castañas, frutos del bosque, espárragos y todo lo que recolectas. Recuerda dónde están, qué encuentras y cuándo, y te lleva de vuelta, incluso sin cobertura.
+
+<b>Guarda un sitio con un toque</b>
+Cuando estés allí, toca «Guardar sitio»: la posición viene del GPS y se vuelve más precisa mientras esperas. Ponle un nombre, elige qué hay (más de una cosa si quieres), cuánto, las fechas de tus hallazgos, notas y fotos.
+
+<b>Encuéntralo con la brújula</b>
+Toca «Llévame allí»: una flecha te indica la dirección y la distancia al sitio, paso a paso.
+
+<b>Mapa también sin red</b>
+En casa, con conexión, descarga la zona que te interesa: en el bosque el mapa funciona sin cobertura. En el mapa cada sitio muestra iconos de lo que encuentras allí.
+
+<b>Graba tus rutas</b>
+Fungast graba el camino que recorres, incluso con la pantalla apagada, y lo muestra en el mapa: útil también para volver al coche.
+
+<b>Pasa un sitio a un amigo</b>
+Enséñale el código QR del sitio: lo escanea con su Fungast y el sitio es suyo. También puedes exportarlo todo a un archivo de copia de seguridad o a GPX para otras apps de mapas.
+
+<b>Tus sitios son tuyos</b>
+Sin cuenta y sin servidor: sitios, fotos y rutas están solo en tu teléfono y salen de él solo cuando los compartes.
+
+<b>Además</b>
+• Tema claro y oscuro
+• En español, inglés, italiano, alemán, francés, portugués y polaco
+
+Fungast no identifica setas ni dice si son comestibles: en caso de duda, haz que las revise un experto. Respeta las normas de recolección y las propiedades privadas.
+
+Mapas: OpenFreeMap, datos © colaboradores de OpenStreetMap.

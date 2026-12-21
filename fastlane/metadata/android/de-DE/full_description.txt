@@ -1,0 +1,27 @@
+Fungast ist das Notizbuch deiner Orte im Wald: Pilze, Kastanien, Beeren, Spargel und alles, was du sammelst. Es merkt sich, wo sie sind, was du dort findest und wann, und bringt dich wieder hin, auch ohne Empfang.
+
+<b>Einen Ort mit einem Tipp speichern</b>
+Vor Ort tippst du auf „Ort speichern“: Die Position kommt vom GPS und wird genauer, während du wartest. Gib einen Namen ein und wähle, was dort wächst (auch mehreres), wie viel, die Funddaten, Notizen und Fotos.
+
+<b>Mit dem Kompass wiederfinden</b>
+Tippe auf „Bring mich hin“: Ein Pfeil zeigt dir Richtung und Entfernung zum Ort, Schritt für Schritt.
+
+<b>Karte auch ohne Netz</b>
+Lade zu Hause mit Internet das Gebiet herunter, das dich interessiert: Im Wald funktioniert die Karte dann ohne Empfang. Auf der Karte zeigt jeder Ort Symbole dafür, was du dort findest.
+
+<b>Routen aufzeichnen</b>
+Fungast zeichnet deinen Weg auf, auch bei ausgeschaltetem Bildschirm, und zeigt ihn auf der Karte: praktisch auch, um zum Auto zurückzufinden.
+
+<b>Einen Ort an Freunde weitergeben</b>
+Zeig den QR-Code des Ortes: Dein Freund scannt ihn mit seinem Fungast und hat den Ort. Du kannst auch alles in eine Sicherungsdatei oder als GPX für andere Karten-Apps exportieren.
+
+<b>Deine Orte bleiben deine</b>
+Kein Konto und kein Server: Orte, Fotos und Routen sind nur auf deinem Handy und verlassen es nur, wenn du sie teilst.
+
+<b>Außerdem</b>
+• Helles und dunkles Design
+• Auf Deutsch, Englisch, Italienisch, Französisch, Spanisch, Portugiesisch und Polnisch
+
+Fungast erkennt keine Pilze und sagt nicht, ob sie essbar sind: Lass sie im Zweifel von einer Fachperson prüfen. Halte dich an die Sammelregeln und respektiere Privatgrund.
+
+Karten: OpenFreeMap, Daten © OpenStreetMap-Mitwirkende.

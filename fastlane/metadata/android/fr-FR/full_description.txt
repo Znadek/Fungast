@@ -1,0 +1,27 @@
+Fungast est le carnet de vos coins en forêt : champignons, châtaignes, baies, asperges et tout ce que vous cueillez. Il se souvient où ils sont, de ce que vous y trouvez et quand, et vous y ramène, même sans réseau.
+
+<b>Enregistrez un coin d'un geste</b>
+Sur place, touchez « Enregistrer le coin » : la position vient du GPS et s'affine pendant que vous attendez. Donnez un nom, choisissez ce qu'on y trouve (plusieurs choses si vous voulez), la quantité, les dates de vos trouvailles, des notes et des photos.
+
+<b>Retrouvez-le avec la boussole</b>
+Touchez « M'y emmener » : une flèche vous indique la direction et la distance du coin, pas à pas.
+
+<b>Carte même sans réseau</b>
+Chez vous, avec une connexion, téléchargez la zone qui vous intéresse : en forêt, la carte fonctionne sans réseau. Sur la carte, chaque coin affiche les icônes de ce que vous y trouvez.
+
+<b>Enregistrez vos parcours</b>
+Fungast enregistre le chemin parcouru, même écran éteint, et l'affiche sur la carte : pratique aussi pour retrouver la voiture.
+
+<b>Partagez un coin avec un ami</b>
+Montrez-lui le code QR du coin : il le scanne avec son Fungast et le coin est à lui. Vous pouvez aussi tout exporter dans un fichier de sauvegarde ou en GPX pour d'autres applis de cartes.
+
+<b>Vos coins restent à vous</b>
+Pas de compte, pas de serveur : coins, photos et parcours restent sur votre téléphone et n'en sortent que si vous les partagez.
+
+<b>Et aussi</b>
+• Thème clair et sombre
+• En français, anglais, italien, allemand, espagnol, portugais et polonais
+
+Fungast n'identifie pas les champignons et ne dit pas s'ils sont comestibles : en cas de doute, faites-les vérifier par un expert, par exemple un pharmacien ou une société mycologique. Respectez les règles de cueillette et les propriétés privées.
+
+Cartes : OpenFreeMap, données © contributeurs OpenStreetMap.

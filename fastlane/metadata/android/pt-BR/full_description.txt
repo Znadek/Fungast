@@ -1,0 +1,27 @@
+Fungast é o caderno dos seus locais na mata: cogumelos, castanhas, frutas silvestres, aspargos e tudo o que você colhe. Ele lembra onde estão, o que você encontra e quando, e leva você de volta, mesmo sem sinal.
+
+<b>Salve um local com um toque</b>
+Quando estiver lá, toque em "Salvar local": a posição vem do GPS e fica mais precisa enquanto você espera. Dê um nome, escolha o que tem lá (mais de uma coisa, se quiser), quanto, as datas dos achados, notas e fotos.
+
+<b>Reencontre com a bússola</b>
+Toque em "Me leve até lá": uma seta mostra a direção e a distância até o local, passo a passo.
+
+<b>Mapa mesmo sem internet</b>
+Em casa, com conexão, baixe a área que interessa: na mata o mapa funciona sem sinal. No mapa, cada local mostra ícones do que você encontra lá.
+
+<b>Grave seus percursos</b>
+Fungast grava o caminho que você faz, mesmo com a tela desligada, e mostra no mapa: útil também para voltar ao carro.
+
+<b>Passe um local para um amigo</b>
+Mostre o QR code do local: ele escaneia com o Fungast dele e o local é dele. Você também pode exportar tudo para um arquivo de backup ou em GPX para outros apps de mapas.
+
+<b>Seus locais são seus</b>
+Sem conta e sem servidor: locais, fotos e percursos ficam só no seu celular e saem dele só quando você compartilha.
+
+<b>E mais</b>
+• Tema claro e escuro
+• Em português, inglês, italiano, alemão, francês, espanhol e polonês
+
+Fungast não identifica cogumelos e não diz se são comestíveis: na dúvida, peça para um especialista verificar. Respeite as regras de coleta e as propriedades privadas.
+
+Mapas: OpenFreeMap, dados © colaboradores do OpenStreetMap.

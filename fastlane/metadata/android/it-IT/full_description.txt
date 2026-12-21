@@ -1,0 +1,27 @@
+Fungast è il taccuino dei tuoi posti nel bosco: funghi, castagne, frutti di bosco, asparagi e tutto quello che raccogli. Ti ricorda dove sono, cosa ci trovi e quando l'hai trovato, e ti ci riporta anche dove non c'è campo.
+
+<b>Salva un posto in un tocco</b>
+Quando sei sul posto tocca "Salva posto": la posizione arriva dal GPS e si affina mentre aspetti. Dai un nome, scegli cosa si trova (anche più di una cosa), quanto se ne trova, le date dei ritrovamenti, note e foto.
+
+<b>Ritrovalo con la bussola</b>
+Tocca "Portami lì": una freccia ti indica direzione e distanza dal posto, passo dopo passo.
+
+<b>Mappa anche senza rete</b>
+A casa, con la connessione, scarica la zona che ti interessa: nel bosco la mappa funziona anche senza campo. Sulla mappa ogni posto mostra le icone di cosa ci trovi.
+
+<b>Registra i tuoi percorsi</b>
+Fungast registra la strada che fai, anche a schermo spento, e la mostra sulla mappa: utile anche per tornare alla macchina.
+
+<b>Passa un posto a un amico</b>
+Mostragli il codice QR del posto: lui lo inquadra con il suo Fungast e il posto è suo. Puoi anche esportare tutto in un file di backup o in GPX per altre app di mappe.
+
+<b>I tuoi posti restano tuoi</b>
+Niente account e niente server: posti, foto e percorsi stanno solo sul tuo telefono ed escono solo quando li condividi tu.
+
+<b>In più</b>
+• Tema chiaro e scuro
+• In italiano, inglese, tedesco, francese, spagnolo, portoghese e polacco
+
+Fungast non riconosce i funghi e non dice se sono commestibili: nel dubbio falli controllare da un esperto. Rispetta le regole di raccolta e le proprietà private.
+
+Mappe: OpenFreeMap, dati © contributori di OpenStreetMap.

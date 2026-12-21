@@ -1,0 +1,27 @@
+Fungast to notes twoich miejsc w lesie: grzyby, kasztany, jagody, szparagi i wszystko, co zbierasz. Pamięta, gdzie są, co tam znajdujesz i kiedy, i prowadzi cię z powrotem, nawet bez zasięgu.
+
+<b>Zapisz miejsce jednym dotknięciem</b>
+Na miejscu dotknij „Zapisz miejsce”: pozycja pochodzi z GPS i staje się dokładniejsza, gdy czekasz. Nadaj nazwę, wybierz, co tam rośnie (także kilka rzeczy), ile, daty znalezisk, notatki i zdjęcia.
+
+<b>Odnajdź je z kompasem</b>
+Dotknij „Zaprowadź mnie”: strzałka pokazuje kierunek i odległość do miejsca, krok po kroku.
+
+<b>Mapa także bez sieci</b>
+W domu, z internetem, pobierz obszar, który cię interesuje: w lesie mapa działa bez zasięgu. Na mapie każde miejsce pokazuje ikony tego, co tam znajdziesz.
+
+<b>Nagrywaj trasy</b>
+Fungast nagrywa drogę, którą idziesz, także przy wyłączonym ekranie, i pokazuje ją na mapie: przydatne też, żeby wrócić do samochodu.
+
+<b>Przekaż miejsce znajomemu</b>
+Pokaż mu kod QR miejsca: zeskanuje go w swoim Fungast i miejsce jest jego. Możesz też wyeksportować wszystko do pliku kopii zapasowej albo do GPX dla innych aplikacji z mapami.
+
+<b>Twoje miejsca zostają twoje</b>
+Bez konta i bez serwera: miejsca, zdjęcia i trasy są tylko w twoim telefonie i opuszczają go tylko wtedy, gdy je udostępnisz.
+
+<b>Poza tym</b>
+• Jasny i ciemny motyw
+• Po polsku, angielsku, włosku, niemiecku, francusku, hiszpańsku i portugalsku
+
+Fungast nie rozpoznaje grzybów i nie mówi, czy są jadalne: w razie wątpliwości daj je do sprawdzenia ekspertowi, na przykład w punkcie konsultacyjnym sanepidu. Przestrzegaj zasad zbioru i szanuj teren prywatny.
+
+Mapy: OpenFreeMap, dane © współtwórcy OpenStreetMap.

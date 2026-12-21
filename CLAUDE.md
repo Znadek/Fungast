@@ -90,6 +90,18 @@ bussola e mappa offline, registrare i percorsi e condividere i posti. Build, str
 ## Lavori aperti
 
 - I percorsi non sono ancora nell'export `.fungast` né nel GPX.
+- Prima della release con la pubblicità: l'utente crea in AdMob l'app, l'unità banner e il messaggio
+  GDPR e dà gli ID (vanno in `admobRelease…` in `composeApp/build.gradle.kts`); poi versione 4 / "1.2".
+  In Play Console: URL dell'informativa, "Contiene annunci", Sicurezza dei dati (ID pubblicità
+  raccolto da AdMob) e dichiarazione dell'ID pubblicità.
+- Scheda dello store in `fastlane/metadata/android/<lingua>/` (titolo ≤ 30, breve ≤ 80, completa ≤ 4000
+  caratteri), in tutte e 7 le lingue: se cambiano le funzioni, aggiornala. Icona e immagine in
+  evidenza in `images/`; gli screenshot attuali li ha fatti l'utente.
+- Da provare: screenshot dello store con un'app demo separata (`applicationIdSuffix ".demo"`, senza
+  pubblicità, modifica alla build temporanea e non committata), con posti di esempio inventati
+  importati da un file `.fungast`, la barra di stato pulita con la modalità demo di Android e gli
+  screenshot presi via `adb`. Alla fine si disinstalla solo l'app demo: i dati veri dell'utente non
+  si toccano.
 - Gli stub iOS da implementare su macOS.
 - Backup automatico: limite di 25 MB per app. Le mappe offline sono escluse, le foto incluse (scelta
   dell'utente); con molte foto il backup si ferma.

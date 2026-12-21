@@ -1,0 +1,27 @@
+Fungast is the notebook of your spots in the woods: mushrooms, chestnuts, berries, asparagus and whatever else you forage. It remembers where they are, what you find there and when, and takes you back, even where there is no signal.
+
+<b>Save a spot with one tap</b>
+When you are there, tap "Save spot": the position comes from GPS and gets more accurate while you wait. Give it a name, choose what grows there (more than one thing if you like), how much, the dates of your finds, notes and photos.
+
+<b>Find it again with the compass</b>
+Tap "Take me there": an arrow shows you the direction and distance to the spot, step by step.
+
+<b>Maps without a connection</b>
+At home, while online, download the area you need: in the woods the map works with no signal. On the map every spot shows icons of what you find there.
+
+<b>Record your routes</b>
+Fungast records the way you walk, even with the screen off, and shows it on the map: handy for getting back to the car too.
+
+<b>Give a spot to a friend</b>
+Show them the spot's QR code: they scan it with their Fungast and the spot is theirs. You can also export everything to a backup file, or to GPX for other map apps.
+
+<b>Your spots stay yours</b>
+No account and no server: spots, photos and routes are only on your phone, and leave it only when you share them.
+
+<b>Also</b>
+• Light and dark theme
+• In English, Italian, German, French, Spanish, Portuguese and Polish
+
+Fungast does not identify mushrooms and does not tell you whether they are edible: if in doubt, have them checked by an expert. Follow the foraging rules and respect private land.
+
+Maps: OpenFreeMap, data © OpenStreetMap contributors.
