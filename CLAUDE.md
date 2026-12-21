@@ -13,6 +13,13 @@ bussola e mappa offline, registrare i percorsi e condividere i posti. Build, str
 - **Offline-first.** Mappe offline con MapLibre e tile OpenFreeMap (`liberty`). Non passare a
   tile.openstreetmap.org/OpenTopoMap: le loro regole vietano il download in blocco.
 - **Niente Google Play Services**: posizione con `LocationManager` (fused/GPS/network), QR con ZXing.
+  Unica eccezione decisa: la pubblicità.
+- **Pubblicità con Google AdMob** (da implementare). Annunci personalizzati con consenso: nello
+  SEE/UK/Svizzera modulo di consenso UMP di Google prima di richiedere annunci, e "Opzioni privacy"
+  in Impostazioni per cambiare la scelta. Non passare mai la posizione dell'utente ad AdMob.
+  L'informativa (https://znadek.github.io/fungast/privacy.html) e i termini
+  (https://znadek.github.io/fungast/terms.html) descrivono già questo comportamento: se cambia,
+  vanno aggiornati (repo `Znadek/Znadek.github.io`, che ha già `app-ads.txt`).
 - **Android prima, iOS dopo.** Le parti iOS (mappa, posizione, foto, percorsi, file) sono stub con
   `TODO`: servono un Mac e Xcode. Il codice iOS deve però compilare (vedi Comandi).
 
