@@ -94,6 +94,18 @@ bussola e mappa offline, registrare i percorsi e condividere i posti. Build, str
   GDPR e dà gli ID (vanno in `admobRelease…` in `composeApp/build.gradle.kts`); poi versione 4 / "1.2".
   In Play Console: URL dell'informativa, "Contiene annunci", Sicurezza dei dati (ID pubblicità
   raccolto da AdMob) e dichiarazione dell'ID pubblicità.
+- Play Console, dichiarazione dei servizi in primo piano (tipo "Location"), da finire: l'utente deve
+  registrare il video (registratore schermo Motorola, intero schermo, senza audio, con i tocchi; non
+  bloccare lo schermo, andare alla home) e caricarlo su YouTube "Non in elenco". Nel video: avvio di
+  "Registra percorso", notifica nella tendina, home o un'altra app mentre si cammina, ritorno con la
+  distanza aumentata, "Interrompi" e salvataggio. Usare un posto di prova, non quelli veri. Alla
+  domanda sulla posizione in background rispondere di no: l'app non ha `ACCESS_BACKGROUND_LOCATION`.
+  Testo per il modulo: "Fungast lets users record the route they walk in the woods, so they can see
+  it on the map and find their way back (e.g. to their car). Recording is started only by the user
+  with the "Record route" button and keeps running with the screen off through a location
+  foreground service, with an ongoing notification for its whole duration. The user stops it at any
+  time from the app. Positions are saved only on the device and never sent to the developer or to
+  third parties."
 - Scheda dello store in `fastlane/metadata/android/<lingua>/` (titolo ≤ 30, breve ≤ 80, completa ≤ 4000
   caratteri), in tutte e 7 le lingue: se cambiano le funzioni, aggiornala. Icona e immagine in
   evidenza in `images/`; gli screenshot attuali li ha fatti l'utente.
