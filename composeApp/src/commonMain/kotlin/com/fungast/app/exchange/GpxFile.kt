@@ -24,7 +24,7 @@ internal fun encodeGpx(spots: List<Spot>, exportedAt: Instant): String = buildSt
         val description = listOfNotNull(spot.notes.ifEmpty { null }, spot.quantity?.let(::quantityLine))
             .joinToString("\n")
         if (description.isNotEmpty()) appendLine("    <desc>${escapeXml(description)}</desc>")
-        appendLine("    <type>${escapeXml(spot.sortedCategories.joinToString(", ") { it.label })}</type>")
+        appendLine("    <type>${escapeXml(spot.sortedCategories.joinToString(", ") { it.fileLabel })}</type>")
         appendLine("  </wpt>")
     }
     appendLine("</gpx>")
@@ -45,7 +45,7 @@ internal fun decodeGpx(text: String, now: Instant): List<DecodedSpot> {
             name = child(body, "name")?.ifEmpty { null } ?: DEFAULT_IMPORTED_NAME,
             categories = type.orEmpty().split(",").map { it.trim() }.filter { it.isNotEmpty() }
                 .map { part ->
-                    SpotCategory.entries.find { part.equals(it.label, ignoreCase = true) || part == it.name }
+                    SpotCategory.entries.find { part.equals(it.fileLabel, ignoreCase = true) || part == it.name }
                         ?: SpotCategory.OTHER
                 }
                 .toSet()
@@ -65,7 +65,7 @@ internal fun decodeGpx(text: String, now: Instant): List<DecodedSpot> {
 
 private const val QUANTITY_PREFIX = "Quantità: "
 
-private fun quantityLine(quantity: SpotQuantity) = QUANTITY_PREFIX + quantity.label.lowercase()
+private fun quantityLine(quantity: SpotQuantity) = QUANTITY_PREFIX + quantity.fileLabel.lowercase()
 
 /** Separates the quantity line written by [encodeGpx] from the user's notes. */
 private fun splitQuantity(description: String): Pair<String, SpotQuantity?> {

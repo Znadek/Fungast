@@ -60,12 +60,15 @@ class RoutesViewModel(
         _message.value = RouteMessage.NoLocationPermission
     }
 
-    /** Opens a new route for the recorder to fill, unless one is already being recorded. */
-    suspend fun startRecording() {
+    /**
+     * Opens a new route for the recorder to fill, unless one is already being recorded.
+     * [name] gets today's date, formatted, and gives the name in the app's language.
+     */
+    suspend fun startRecording(name: suspend (date: String) -> String) {
         if (routeDao.getOpen() != null) return
         val now = clock.now()
         val date = now.toLocalDateTime(TimeZone.currentSystemDefault()).date
-        routeDao.insert(Route(name = "Percorso del ${formatDate(date)}", startedAt = now.toEpochMilliseconds()))
+        routeDao.insert(Route(name = name(formatDate(date)), startedAt = now.toEpochMilliseconds()))
     }
 
     /** Ends the recording, keeping the route under [name] unless it is too short to be useful. */

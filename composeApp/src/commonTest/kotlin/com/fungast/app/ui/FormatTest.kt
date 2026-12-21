@@ -61,12 +61,12 @@ class FormatTest {
     }
 
     @Test
-    fun cardinalDirectionPicksNearestOfEight() {
-        assertEquals("Nord", cardinalDirection(0.0))
-        assertEquals("Nord", cardinalDirection(355.0))
-        assertEquals("Nord-Est", cardinalDirection(30.0))
-        assertEquals("Est", cardinalDirection(90.0))
-        assertEquals("Sud-Ovest", cardinalDirection(225.0))
-        assertEquals("Nord-Ovest", cardinalDirection(-40.0))
+    fun compassPointPicksNearestOfEight() {
+        assertEquals(CompassPoint.N, compassPoint(0.0))
+        assertEquals(CompassPoint.N, compassPoint(355.0))
+        assertEquals(CompassPoint.NE, compassPoint(30.0))
+        assertEquals(CompassPoint.E, compassPoint(90.0))
+        assertEquals(CompassPoint.SW, compassPoint(225.0))
+        assertEquals(CompassPoint.NW, compassPoint(-40.0))
     }
 }

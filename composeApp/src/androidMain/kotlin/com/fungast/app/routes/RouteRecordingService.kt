@@ -15,6 +15,7 @@ import com.fungast.app.MainActivity
 import com.fungast.app.R
 import com.fungast.app.data.Route
 import com.fungast.app.location.locationUpdates
+import com.fungast.app.settings.AppLocale
 import com.fungast.app.ui.formatDistance
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -33,6 +34,10 @@ class RouteRecordingService : Service() {
     private var recording: Job? = null
     private val routeDao by lazy { (application as FungastApplication).database.routeDao() }
     private val tracker by lazy { RouteTracker(routeDao) }
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocale.wrap(newBase))
+    }
 
     override fun onBind(intent: Intent?) = null
 
@@ -89,13 +94,16 @@ class RouteRecordingService : Service() {
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification_route)
-            .setContentTitle("Registrazione percorso")
-            .setContentText(route?.let { "Distanza: ${formatDistance(it.distanceMeters)}" } ?: "In attesa del GPS…")
+            .setContentTitle(getString(R.string.route_recording))
+            .setContentText(
+                route?.let { getString(R.string.route_distance, formatDistance(it.distanceMeters)) }
+                    ?: getString(R.string.route_waiting_gps),
+            )
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setSilent(true)
             .setContentIntent(openApp)
-            .addAction(0, "Interrompi", stop)
+            .addAction(0, getString(R.string.route_stop), stop)
             .apply {
                 // Elapsed time, kept current by the system
                 if (route != null) setWhen(route.startedAt).setUsesChronometer(true).setShowWhen(true)
@@ -105,7 +113,7 @@ class RouteRecordingService : Service() {
 
     private fun createChannel() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
-        val channel = NotificationChannel(CHANNEL_ID, "Registrazione percorso", NotificationManager.IMPORTANCE_LOW)
+        val channel = NotificationChannel(CHANNEL_ID, getString(R.string.route_recording), NotificationManager.IMPORTANCE_LOW)
         getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
 

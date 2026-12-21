@@ -51,6 +51,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.fungast.app.photos.LocalPhotoStore
+import com.fungast.app.resources.Res
+import com.fungast.app.resources.cancel
+import com.fungast.app.resources.close
+import com.fungast.app.resources.delete
+import com.fungast.app.resources.photo
+import com.fungast.app.resources.photo_add
+import com.fungast.app.resources.photo_delete
+import com.fungast.app.resources.photo_delete_question
+import com.fungast.app.resources.photo_delete_text
+import com.fungast.app.resources.photo_pick
+import com.fungast.app.resources.photo_position
+import com.fungast.app.resources.photo_take
+import com.fungast.app.resources.photo_unavailable
+import org.jetbrains.compose.resources.stringResource
 
 /** What the user can do with a spot's photos; without it the photos are only shown. */
 class PhotoActions(
@@ -109,11 +123,11 @@ private fun AddPhotoTile(actions: PhotoActions, size: Dp) {
                 .clickable { menuOpen = true },
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Icons.Outlined.AddAPhoto, contentDescription = "Aggiungi foto")
+            Icon(Icons.Outlined.AddAPhoto, contentDescription = stringResource(Res.string.photo_add))
         }
         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
             DropdownMenuItem(
-                text = { Text("Scatta foto") },
+                text = { Text(stringResource(Res.string.photo_take)) },
                 leadingIcon = { Icon(Icons.Outlined.PhotoCamera, contentDescription = null) },
                 onClick = {
                     menuOpen = false
@@ -121,7 +135,7 @@ private fun AddPhotoTile(actions: PhotoActions, size: Dp) {
                 },
             )
             DropdownMenuItem(
-                text = { Text("Scegli dalla galleria") },
+                text = { Text(stringResource(Res.string.photo_pick)) },
                 leadingIcon = { Icon(Icons.Outlined.PhotoLibrary, contentDescription = null) },
                 onClick = {
                     menuOpen = false
@@ -161,16 +175,16 @@ private fun PhotoViewer(
             ) {
                 val iconColors = IconButtonDefaults.iconButtonColors(contentColor = Color.White)
                 IconButton(onClick = onClose, colors = iconColors) {
-                    Icon(Icons.Filled.Close, contentDescription = "Chiudi")
+                    Icon(Icons.Filled.Close, contentDescription = stringResource(Res.string.close))
                 }
                 Text(
-                    "${pagerState.currentPage + 1} di ${photos.size}",
+                    stringResource(Res.string.photo_position, pagerState.currentPage + 1, photos.size),
                     color = Color.White,
                     modifier = Modifier.weight(1f),
                 )
                 if (onRemove != null) {
                     IconButton(onClick = { confirmDelete = true }, colors = iconColors) {
-                        Icon(Icons.Outlined.Delete, contentDescription = "Elimina foto")
+                        Icon(Icons.Outlined.Delete, contentDescription = stringResource(Res.string.photo_delete))
                     }
                 }
             }
@@ -180,17 +194,17 @@ private fun PhotoViewer(
     if (confirmDelete && onRemove != null) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("Eliminare la foto?") },
-            text = { Text("La foto verrà cancellata definitivamente.") },
+            title = { Text(stringResource(Res.string.photo_delete_question)) },
+            text = { Text(stringResource(Res.string.photo_delete_text)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmDelete = false
                     onRemove(photos[pagerState.currentPage])
                     onClose()
-                }) { Text("Elimina") }
+                }) { Text(stringResource(Res.string.delete)) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmDelete = false }) { Text("Annulla") }
+                TextButton(onClick = { confirmDelete = false }) { Text(stringResource(Res.string.cancel)) }
             },
         )
     }
@@ -206,13 +220,13 @@ private fun Photo(name: String, maxSize: Int, contentScale: ContentScale, modifi
     }
     val image = bitmap
     if (image != null) {
-        Image(image, contentDescription = "Foto", contentScale = contentScale, modifier = modifier)
+        Image(image, contentDescription = stringResource(Res.string.photo), contentScale = contentScale, modifier = modifier)
     } else {
         Box(modifier.background(MaterialTheme.colorScheme.surfaceVariant), contentAlignment = Alignment.Center) {
             if (loading) {
                 CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
             } else {
-                Icon(Icons.Outlined.BrokenImage, contentDescription = "Foto non disponibile")
+                Icon(Icons.Outlined.BrokenImage, contentDescription = stringResource(Res.string.photo_unavailable))
             }
         }
     }

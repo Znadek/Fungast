@@ -33,10 +33,24 @@ import com.fungast.app.data.Spot
 import com.fungast.app.location.GeoPoint
 import com.fungast.app.location.HeadingProvider
 import com.fungast.app.location.LocationProvider
+import com.fungast.app.resources.Res
+import com.fungast.app.resources.back
+import com.fungast.app.resources.compass_arrow
+import com.fungast.app.resources.compass_calibrate
+import com.fungast.app.resources.compass_hold_flat
+import com.fungast.app.resources.compass_missing
+import com.fungast.app.resources.compass_starting
+import com.fungast.app.resources.go_to_accuracy
+import com.fungast.app.resources.go_to_arrived
+import com.fungast.app.resources.go_to_direction
+import com.fungast.app.resources.go_to_permission_denied
+import com.fungast.app.resources.gps_searching
 import com.fungast.app.ui.KeepScreenOn
-import com.fungast.app.ui.cardinalDirection
+import com.fungast.app.ui.compassPoint
+import com.fungast.app.ui.displayName
 import com.fungast.app.ui.formatDistance
 import kotlin.math.roundToInt
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -59,7 +73,7 @@ fun GoToSpotScreen(
                 title = { Text(spot.name) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Indietro")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.back))
                     }
                 },
             )
@@ -77,10 +91,10 @@ fun GoToSpotScreen(
             when (val current = state) {
                 GoToSpotState.Searching -> {
                     CircularProgressIndicator()
-                    Text("Ricerca del segnale GPS…")
+                    Text(stringResource(Res.string.gps_searching))
                 }
                 GoToSpotState.PermissionDenied -> Text(
-                    "Per guidarti al posto serve il permesso di posizione. Concedilo dalle impostazioni del telefono.",
+                    stringResource(Res.string.go_to_permission_denied),
                     textAlign = TextAlign.Center,
                 )
                 is GoToSpotState.Tracking -> TrackingContent(current, hasCompass = headingProvider.hasCompass)
@@ -100,26 +114,30 @@ private fun TrackingContent(state: GoToSpotState.Tracking, hasCompass: Boolean) 
             tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(160.dp),
         )
-        Text("Sei arrivato!", style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(Res.string.go_to_arrived), style = MaterialTheme.typography.headlineMedium)
     } else {
         state.arrowDegrees?.let { CompassArrow(it) }
         Text(formatDistance(state.distanceMeters), style = MaterialTheme.typography.displayMedium)
     }
 
     Text(
-        "Direzione: ${cardinalDirection(state.bearingDegrees)} (${state.bearingDegrees.roundToInt()}°)",
+        stringResource(
+            Res.string.go_to_direction,
+            compassPoint(state.bearingDegrees).displayName(),
+            state.bearingDegrees.roundToInt(),
+        ),
         style = MaterialTheme.typography.bodyLarge,
     )
     state.accuracyMeters?.let {
-        Text("Precisione GPS ±${it.roundToInt()} m", style = MaterialTheme.typography.bodyMedium, color = secondary)
+        Text(stringResource(Res.string.go_to_accuracy, it.roundToInt()), style = MaterialTheme.typography.bodyMedium, color = secondary)
     }
 
     val hint = when {
-        !hasCompass -> "Il telefono non ha la bussola: orientati con la direzione indicata."
-        state.heading == null -> "Attivazione della bussola…"
-        state.heading.needsCalibration -> "Bussola poco precisa: muovi il telefono disegnando un 8 nell'aria."
+        !hasCompass -> stringResource(Res.string.compass_missing)
+        state.heading == null -> stringResource(Res.string.compass_starting)
+        state.heading.needsCalibration -> stringResource(Res.string.compass_calibrate)
         state.arrived -> null
-        else -> "Tieni il telefono in piano, lontano da oggetti metallici."
+        else -> stringResource(Res.string.compass_hold_flat)
     }
     hint?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = secondary, textAlign = TextAlign.Center) }
 }
@@ -131,7 +149,7 @@ private fun CompassArrow(degrees: Double) {
 
     Icon(
         Icons.Filled.Navigation,
-        contentDescription = "Freccia verso il posto",
+        contentDescription = stringResource(Res.string.compass_arrow),
         tint = MaterialTheme.colorScheme.primary,
         modifier = Modifier.size(200.dp).rotate(rotation),
     )

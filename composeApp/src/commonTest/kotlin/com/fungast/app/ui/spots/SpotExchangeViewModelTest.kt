@@ -141,12 +141,4 @@ class SpotExchangeViewModelTest {
         assertEquals(ExchangeMessage.QrInvalid, viewModel.message.value)
         assertTrue(dao.spots.value.isEmpty())
     }
-
-    @Test
-    fun messagesAreReadable() {
-        assertEquals("1 posto importato.", exchangeMessageText(ExchangeMessage.Imported(1, 0)))
-        assertEquals("3 posti importati (2 già presenti).", exchangeMessageText(ExchangeMessage.Imported(3, 2)))
-        assertEquals("Tutti i posti del file sono già salvati.", exchangeMessageText(ExchangeMessage.Imported(0, 4)))
-        assertEquals("Nessun posto trovato nel file.", exchangeMessageText(ExchangeMessage.Imported(0, 0)))
-    }
 }

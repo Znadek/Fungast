@@ -25,13 +25,13 @@ fun formatDistance(meters: Double): String {
     return if (tenthsOfKm < 100) "${tenthsOfKm / 10},${tenthsOfKm % 10} km" else "${(meters / 1_000).roundToLong()} km"
 }
 
-private val CARDINAL_DIRECTIONS =
-    listOf("Nord", "Nord-Est", "Est", "Sud-Est", "Sud", "Sud-Ovest", "Ovest", "Nord-Ovest")
+/** The 8 compass directions, clockwise from north; the UI names them in the app's language. */
+enum class CompassPoint { N, NE, E, SE, S, SW, W, NW }
 
-/** Name of the nearest of the 8 compass directions for a bearing in degrees. */
-fun cardinalDirection(bearingDegrees: Double): String {
+/** The nearest of the 8 compass directions for a bearing in degrees. */
+fun compassPoint(bearingDegrees: Double): CompassPoint {
     val index = (((bearingDegrees % 360 + 360) % 360 + 22.5) / 45).toInt() % 8
-    return CARDINAL_DIRECTIONS[index]
+    return CompassPoint.entries[index]
 }
 
 /** Formats epoch millis as dd/MM/yyyy HH:mm in the given time zone. */

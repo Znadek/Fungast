@@ -28,7 +28,8 @@ data class Spot(
     val quantity: SpotQuantity? = null,
 )
 
-enum class SpotCategory(val label: String) {
+/** [fileLabel] is the Italian name written to GPX files: it stays the same whatever the app's language. */
+enum class SpotCategory(val fileLabel: String) {
     MUSHROOMS("Funghi"),
     CHESTNUTS("Castagne"),
     BERRIES("Frutti di bosco"),
@@ -37,7 +38,7 @@ enum class SpotCategory(val label: String) {
 }
 
 /** Stored by name: add new values at the end and never rename them. */
-enum class SpotQuantity(val label: String) {
+enum class SpotQuantity(val fileLabel: String) {
     LOW("Poco"),
     GOOD("Buono"),
     ABUNDANT("Abbondante"),

@@ -31,9 +31,15 @@ import com.fungast.app.data.Spot
 import com.fungast.app.map.MapViewport
 import com.fungast.app.map.RouteTrack
 import com.fungast.app.map.SpotsMap
+import com.fungast.app.resources.Res
+import com.fungast.app.resources.close
+import com.fungast.app.resources.map_close_route
+import com.fungast.app.resources.map_download_area
+import com.fungast.app.resources.map_download_progress
 import com.fungast.app.ui.formatDistance
 import com.fungast.app.ui.formatDuration
 import kotlin.math.roundToInt
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun SpotsMapPane(
@@ -84,7 +90,7 @@ fun SpotsMapPane(
                             )
                         }
                         IconButton(onClick = onClearRouteFocus) {
-                            Icon(Icons.Filled.Close, contentDescription = "Chiudi percorso")
+                            Icon(Icons.Filled.Close, contentDescription = stringResource(Res.string.map_close_route))
                         }
                     }
                 }
@@ -98,7 +104,7 @@ fun SpotsMapPane(
                             GoToSpotButton(onClick = { onGoToSpot(spot) })
                             EditSpotButton(onClick = { onEditSpot(spot) })
                             IconButton(onClick = { selectedSpotId = null }) {
-                                Icon(Icons.Filled.Close, contentDescription = "Chiudi")
+                                Icon(Icons.Filled.Close, contentDescription = stringResource(Res.string.close))
                             }
                         }
                         SpotPhotos(
@@ -117,7 +123,7 @@ fun SpotsMapPane(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Text(
-                            "Download mappa offline… ${(downloadState.progress * 100).roundToInt()}%",
+                            stringResource(Res.string.map_download_progress, (downloadState.progress * 100).roundToInt()),
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         LinearProgressIndicator(
@@ -134,7 +140,7 @@ fun SpotsMapPane(
             onClick = { onDownloadArea(viewport) },
             modifier = Modifier.align(Alignment.BottomStart).padding(16.dp),
         ) {
-            Icon(Icons.Filled.Download, contentDescription = "Scarica quest'area per l'uso offline")
+            Icon(Icons.Filled.Download, contentDescription = stringResource(Res.string.map_download_area))
         }
     }
 }

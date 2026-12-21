@@ -14,6 +14,7 @@ import com.fungast.app.map.IosOfflineMaps
 import com.fungast.app.photos.IosPhotoPicker
 import com.fungast.app.photos.IosPhotoStore
 import com.fungast.app.routes.IosRouteRecorder
+import com.fungast.app.settings.IosAppLanguage
 import com.fungast.app.settings.IosAppSettings
 import platform.Foundation.NSHomeDirectory
 
@@ -38,5 +39,6 @@ fun MainViewController() = ComposeUIViewController {
         photoPicker = IosPhotoPicker(),
         routeRecorder = IosRouteRecorder(),
         settings = IosAppSettings(),
+        language = IosAppLanguage(),
     )
 }

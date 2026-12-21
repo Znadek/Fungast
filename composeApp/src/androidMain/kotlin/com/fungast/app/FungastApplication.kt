@@ -6,6 +6,7 @@ import com.fungast.app.data.DATABASE_FILE_NAME
 import com.fungast.app.data.FungastDatabase
 import com.fungast.app.data.buildFungastDatabase
 import com.fungast.app.photos.AndroidPhotoStore
+import com.fungast.app.settings.AppLocale
 import org.maplibre.android.MapLibre
 
 class FungastApplication : Application() {
@@ -20,6 +21,7 @@ class FungastApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        AppLocale.applyDefault(this)
         // Must run before any MapView is created
         MapLibre.getInstance(this)
     }

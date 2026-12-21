@@ -28,10 +28,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.fungast.app.data.Route
+import com.fungast.app.resources.Res
+import com.fungast.app.resources.cancel
+import com.fungast.app.resources.route_discard
+import com.fungast.app.resources.route_discard_question
+import com.fungast.app.resources.route_discard_text
+import com.fungast.app.resources.route_keep_recording
+import com.fungast.app.resources.route_name
+import com.fungast.app.resources.route_recording
+import com.fungast.app.resources.route_stop
+import com.fungast.app.resources.route_stop_question
+import com.fungast.app.resources.save
 import com.fungast.app.ui.formatDistance
 import com.fungast.app.ui.formatDuration
 import kotlinx.coroutines.delay
 import kotlinx.datetime.Clock
+import org.jetbrains.compose.resources.stringResource
 
 /** Shown on top of the list and the map while a route is being recorded. */
 @Composable
@@ -66,14 +78,14 @@ fun RecordingBanner(
                 modifier = Modifier.size(14.dp),
             )
             Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {
-                Text("Registrazione percorso", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(Res.string.route_recording), style = MaterialTheme.typography.titleSmall)
                 Text(
                     "${formatDistance(route.distanceMeters)} · ${formatDuration(now - route.startedAt)}",
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
-            TextButton(onClick = { confirmDiscard = true }) { Text("Annulla") }
-            Button(onClick = { confirmStop = true }) { Text("Interrompi") }
+            TextButton(onClick = { confirmDiscard = true }) { Text(stringResource(Res.string.cancel)) }
+            Button(onClick = { confirmStop = true }) { Text(stringResource(Res.string.route_stop)) }
         }
     }
 
@@ -81,12 +93,12 @@ fun RecordingBanner(
         var name by rememberSaveable { mutableStateOf(route.name) }
         AlertDialog(
             onDismissRequest = { confirmStop = false },
-            title = { Text("Terminare il percorso?") },
+            title = { Text(stringResource(Res.string.route_stop_question)) },
             text = {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Nome del percorso") },
+                    label = { Text(stringResource(Res.string.route_name)) },
                     singleLine = true,
                 )
             },
@@ -94,10 +106,10 @@ fun RecordingBanner(
                 TextButton(onClick = {
                     confirmStop = false
                     onStop(name)
-                }) { Text("Salva") }
+                }) { Text(stringResource(Res.string.save)) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmStop = false }) { Text("Continua a registrare") }
+                TextButton(onClick = { confirmStop = false }) { Text(stringResource(Res.string.route_keep_recording)) }
             },
         )
     }
@@ -106,16 +118,16 @@ fun RecordingBanner(
     if (confirmDiscard) {
         AlertDialog(
             onDismissRequest = { confirmDiscard = false },
-            title = { Text("Scartare il percorso?") },
-            text = { Text("La traccia registrata finora verrà eliminata.") },
+            title = { Text(stringResource(Res.string.route_discard_question)) },
+            text = { Text(stringResource(Res.string.route_discard_text)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmDiscard = false
                     onDiscard()
-                }) { Text("Scarta") }
+                }) { Text(stringResource(Res.string.route_discard)) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmDiscard = false }) { Text("Continua a registrare") }
+                TextButton(onClick = { confirmDiscard = false }) { Text(stringResource(Res.string.route_keep_recording)) }
             },
         )
     }

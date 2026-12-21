@@ -33,9 +33,24 @@ import androidx.compose.ui.unit.dp
 import com.fungast.app.data.Spot
 import com.fungast.app.data.findDates
 import com.fungast.app.data.sortedCategories
+import com.fungast.app.resources.Res
+import com.fungast.app.resources.cancel
+import com.fungast.app.resources.delete
+import com.fungast.app.resources.delete_named_question
+import com.fungast.app.resources.delete_spot_text
+import com.fungast.app.resources.delete_spot_with_photos_text
+import com.fungast.app.resources.edit
+import com.fungast.app.resources.go_to_spot
+import com.fungast.app.resources.spot_last_find
+import com.fungast.app.resources.spot_last_finds
+import com.fungast.app.resources.spot_quantity
+import com.fungast.app.resources.spots_empty
+import com.fungast.app.resources.spots_empty_guide
+import com.fungast.app.ui.displayName
 import com.fungast.app.ui.formatDate
 import com.fungast.app.ui.formatDateTime
 import com.fungast.app.ui.formatLatLon
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun SpotList(
@@ -56,12 +71,12 @@ fun SpotList(
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    text = "Nessun posto salvato.\nQuando sei sul posto, tocca \"Salva posto\".",
+                    text = stringResource(Res.string.spots_empty),
                     textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.bodyLarge,
                 )
                 TextButton(onClick = onShowGuide, modifier = Modifier.padding(top = 8.dp)) {
-                    Text("Come funziona Fungast?")
+                    Text(stringResource(Res.string.spots_empty_guide))
                 }
             }
         }
@@ -92,13 +107,13 @@ fun SpotList(
     spotToDelete?.let { spot ->
         AlertDialog(
             onDismissRequest = { spotToDelete = null },
-            title = { Text("Eliminare \"${spot.name}\"?") },
+            title = { Text(stringResource(Res.string.delete_named_question, spot.name)) },
             text = {
                 Text(
                     if (spot.photos.isEmpty()) {
-                        "Il posto verrà cancellato definitivamente."
+                        stringResource(Res.string.delete_spot_text)
                     } else {
-                        "Il posto e le sue foto verranno cancellati definitivamente."
+                        stringResource(Res.string.delete_spot_with_photos_text)
                     },
                 )
             },
@@ -106,10 +121,10 @@ fun SpotList(
                 TextButton(onClick = {
                     onDeleteSpot(spot)
                     spotToDelete = null
-                }) { Text("Elimina") }
+                }) { Text(stringResource(Res.string.delete)) }
             },
             dismissButton = {
-                TextButton(onClick = { spotToDelete = null }) { Text("Annulla") }
+                TextButton(onClick = { spotToDelete = null }) { Text(stringResource(Res.string.cancel)) }
             },
         )
     }
@@ -131,7 +146,7 @@ private fun SpotItem(
                 GoToSpotButton(onClick = onGoTo)
                 EditSpotButton(onClick = onEdit)
                 IconButton(onClick = onDelete) {
-                    Icon(Icons.Outlined.Delete, contentDescription = "Elimina")
+                    Icon(Icons.Outlined.Delete, contentDescription = stringResource(Res.string.delete))
                 }
             }
             SpotPhotos(
@@ -148,7 +163,7 @@ private fun SpotItem(
 @Composable
 fun GoToSpotButton(onClick: () -> Unit) {
     IconButton(onClick = onClick) {
-        Icon(Icons.Outlined.Explore, contentDescription = "Portami lì")
+        Icon(Icons.Outlined.Explore, contentDescription = stringResource(Res.string.go_to_spot))
     }
 }
 
@@ -156,7 +171,7 @@ fun GoToSpotButton(onClick: () -> Unit) {
 @Composable
 fun EditSpotButton(onClick: () -> Unit) {
     IconButton(onClick = onClick) {
-        Icon(Icons.Outlined.Edit, contentDescription = "Modifica")
+        Icon(Icons.Outlined.Edit, contentDescription = stringResource(Res.string.edit))
     }
 }
 
@@ -166,21 +181,23 @@ fun SpotSummary(spot: Spot, modifier: Modifier = Modifier) {
     Column(modifier = modifier) {
         Text(spot.name, style = MaterialTheme.typography.titleMedium)
         Text(
-            "${spot.sortedCategories.joinToString(", ") { it.label }} · ${formatDateTime(spot.createdAt)}",
+            "${spot.sortedCategories.map { it.displayName() }.joinToString(", ")} · ${formatDateTime(spot.createdAt)}",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         spot.quantity?.let {
             Text(
-                "Quantità: ${it.label.lowercase()}",
+                stringResource(Res.string.spot_quantity, it.displayName().lowercase()),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         if (spot.findDates.isNotEmpty()) {
             Text(
-                (if (spot.findDates.size == 1) "Ultimo ritrovamento: " else "Ultimi ritrovamenti: ") +
+                stringResource(
+                    if (spot.findDates.size == 1) Res.string.spot_last_find else Res.string.spot_last_finds,
                     spot.findDates.joinToString(", ") { formatDate(it) },
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
