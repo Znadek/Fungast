@@ -45,6 +45,8 @@
     <string name="menu_guide">Guía</string>
     <string name="settings_title">Ajustes</string>
     <string name="settings_theme">Tema</string>
+    <string name="settings_privacy_options">Opciones de privacidad</string>
+    <string name="settings_privacy_options_desc">Consentimiento para la publicidad</string>
     <string name="theme_system">Como el teléfono</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>
@@ -143,7 +145,7 @@
     <string name="route_discard">Descartar</string>
     <string name="guide_welcome">Te damos la bienvenida a Fungast</string>
     <string name="guide_start">Empezar</string>
-    <string name="guide_reopen">Puedes volver a abrir esta guía cuando quieras desde el menú ⋮ → "Guía". En el menú ⋮ → "Ajustes" eliges el idioma y el tema oscuro.</string>
+    <string name="guide_reopen">Puedes volver a abrir esta guía cuando quieras desde el menú ⋮ → "Guía". En el menú ⋮ → "Ajustes" eliges el idioma y el tema oscuro y las opciones de privacidad de los anuncios.</string>
     <string name="guide_purpose_title">Para qué sirve</string>
     <string name="guide_purpose_text">Fungast es tu cuaderno de sitios en el bosque: setas, castañas, frutos del bosque, espárragos y todo lo que recolectas. Recuerda dónde están, qué encuentras allí y cuándo, y te lleva de vuelta. Funciona incluso donde no hay cobertura.</string>
     <string name="guide_save_spot_title">Guardar un sitio</string>

@@ -45,6 +45,8 @@
     <string name="menu_guide">Guida</string>
     <string name="settings_title">Impostazioni</string>
     <string name="settings_theme">Tema</string>
+    <string name="settings_privacy_options">Opzioni privacy</string>
+    <string name="settings_privacy_options_desc">Consenso per gli annunci pubblicitari</string>
     <string name="theme_system">Come il telefono</string>
     <string name="theme_light">Chiaro</string>
     <string name="theme_dark">Scuro</string>
@@ -143,7 +145,7 @@
     <string name="route_discard">Scarta</string>
     <string name="guide_welcome">Benvenuto in Fungast</string>
     <string name="guide_start">Inizia</string>
-    <string name="guide_reopen">Puoi riaprire questa guida quando vuoi dal menu ⋮ → "Guida". Dal menu ⋮ → "Impostazioni" scegli la lingua e il tema scuro.</string>
+    <string name="guide_reopen">Puoi riaprire questa guida quando vuoi dal menu ⋮ → "Guida". Dal menu ⋮ → "Impostazioni" scegli la lingua e il tema scuro e le opzioni privacy degli annunci.</string>
     <string name="guide_purpose_title">A cosa serve</string>
     <string name="guide_purpose_text">Fungast è il tuo taccuino dei posti nel bosco: funghi, castagne, frutti di bosco, asparagi e tutto quello che raccogli. Ti ricorda dove sono, cosa ci trovi e quando l'hai trovato, e ti ci riporta. Funziona anche dove non c'è campo.</string>
     <string name="guide_save_spot_title">Salvare un posto</string>

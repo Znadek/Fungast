@@ -12,6 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -37,6 +38,8 @@ import com.fungast.app.resources.back
 import com.fungast.app.resources.cancel
 import com.fungast.app.resources.language_phone
 import com.fungast.app.resources.settings_language
+import com.fungast.app.resources.settings_privacy_options
+import com.fungast.app.resources.settings_privacy_options_desc
 import com.fungast.app.resources.settings_theme
 import com.fungast.app.resources.settings_title
 import com.fungast.app.resources.theme_dark
@@ -56,6 +59,9 @@ fun SettingsScreen(
     onLanguageChange: (code: String?) -> Unit,
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
+    /** Only where the law asks for a way to change the ad consent. */
+    privacyOptionsRequired: Boolean,
+    onShowPrivacyOptions: () -> Unit,
     onBack: () -> Unit,
 ) {
     var choosing by rememberSaveable { mutableStateOf<Choosing?>(null) }
@@ -91,6 +97,14 @@ fun SettingsScreen(
                 value = themes.first { it.first == themeMode }.second,
                 onClick = { choosing = Choosing.Theme },
             )
+            if (privacyOptionsRequired) {
+                SettingItem(
+                    icon = Icons.Outlined.PrivacyTip,
+                    title = stringResource(Res.string.settings_privacy_options),
+                    value = stringResource(Res.string.settings_privacy_options_desc),
+                    onClick = onShowPrivacyOptions,
+                )
+            }
         }
     }
 

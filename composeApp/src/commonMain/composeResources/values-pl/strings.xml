@@ -45,6 +45,8 @@
     <string name="menu_guide">Przewodnik</string>
     <string name="settings_title">Ustawienia</string>
     <string name="settings_theme">Motyw</string>
+    <string name="settings_privacy_options">Opcje prywatności</string>
+    <string name="settings_privacy_options_desc">Zgoda na reklamy</string>
     <string name="theme_system">Jak w telefonie</string>
     <string name="theme_light">Jasny</string>
     <string name="theme_dark">Ciemny</string>
@@ -143,7 +145,7 @@
     <string name="route_discard">Odrzuć</string>
     <string name="guide_welcome">Witaj w Fungast</string>
     <string name="guide_start">Zaczynamy</string>
-    <string name="guide_reopen">Ten przewodnik możesz otworzyć ponownie w każdej chwili z menu ⋮ → „Przewodnik”. W menu ⋮ → „Ustawienia” wybierzesz język i ciemny motyw.</string>
+    <string name="guide_reopen">Ten przewodnik możesz otworzyć ponownie w każdej chwili z menu ⋮ → „Przewodnik”. W menu ⋮ → „Ustawienia” wybierzesz język i ciemny motyw oraz opcje prywatności reklam.</string>
     <string name="guide_purpose_title">Do czego służy</string>
     <string name="guide_purpose_text">Fungast to twój notes miejsc w lesie: grzyby, kasztany, owoce leśne, szparagi i wszystko, co zbierasz. Pamięta, gdzie są, co tam znajdujesz i kiedy, i prowadzi cię tam z powrotem. Działa nawet tam, gdzie nie ma zasięgu.</string>
     <string name="guide_save_spot_title">Zapisywanie miejsca</string>

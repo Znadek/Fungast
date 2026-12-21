@@ -45,6 +45,8 @@
     <string name="menu_guide">Anleitung</string>
     <string name="settings_title">Einstellungen</string>
     <string name="settings_theme">Design</string>
+    <string name="settings_privacy_options">Datenschutzoptionen</string>
+    <string name="settings_privacy_options_desc">Einwilligung für Werbung</string>
     <string name="theme_system">Wie das Telefon</string>
     <string name="theme_light">Hell</string>
     <string name="theme_dark">Dunkel</string>
@@ -143,7 +145,7 @@
     <string name="route_discard">Verwerfen</string>
     <string name="guide_welcome">Willkommen bei Fungast</string>
     <string name="guide_start">Los geht's</string>
-    <string name="guide_reopen">Du kannst diese Anleitung jederzeit über Menü ⋮ → „Anleitung“ wieder öffnen. Unter Menü ⋮ → „Einstellungen“ wählst du die Sprache und das dunkle Design.</string>
+    <string name="guide_reopen">Du kannst diese Anleitung jederzeit über Menü ⋮ → „Anleitung“ wieder öffnen. Unter Menü ⋮ → „Einstellungen“ wählst du die Sprache und das dunkle Design sowie die Datenschutzoptionen für Werbung.</string>
     <string name="guide_purpose_title">Wozu es dient</string>
     <string name="guide_purpose_text">Fungast ist dein Notizbuch für Orte im Wald: Pilze, Kastanien, Beeren, Spargel und alles, was du sammelst. Es merkt sich, wo sie sind, was du dort findest und wann du es gefunden hast, und bringt dich wieder hin. Es funktioniert auch ohne Empfang.</string>
     <string name="guide_save_spot_title">Einen Ort speichern</string>

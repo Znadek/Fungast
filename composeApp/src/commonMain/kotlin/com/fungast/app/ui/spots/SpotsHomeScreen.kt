@@ -109,6 +109,8 @@ fun SpotsHomeScreen(
     onShowSettings: () -> Unit,
     onClearRouteFocus: () -> Unit,
     onRouteMessageShown: () -> Unit,
+    /** At the bottom, under the list or the map. */
+    adBanner: @Composable () -> Unit = {},
 ) {
     var mode by rememberSaveable { mutableStateOf(HomeMode.List) }
     val snackbarHostState = remember { SnackbarHostState() }
@@ -174,6 +176,7 @@ fun SpotsHomeScreen(
             )
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
+        bottomBar = adBanner,
     ) { innerPadding ->
           Column(modifier = Modifier.fillMaxSize().padding(top = innerPadding.calculateTopPadding())) {
             recordingRoute?.let {

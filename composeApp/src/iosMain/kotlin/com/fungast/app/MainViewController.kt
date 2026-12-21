@@ -2,6 +2,7 @@ package com.fungast.app
 
 import androidx.compose.ui.window.ComposeUIViewController
 import androidx.room.Room
+import com.fungast.app.ads.NoAds
 import com.fungast.app.data.DATABASE_FILE_NAME
 import com.fungast.app.data.FungastDatabase
 import com.fungast.app.data.buildFungastDatabase
@@ -40,5 +41,7 @@ fun MainViewController() = ComposeUIViewController {
         routeRecorder = IosRouteRecorder(),
         settings = IosAppSettings(),
         language = IosAppLanguage(),
+        // TODO: AdMob for iOS (Google Mobile Ads SDK and UMP), on macOS
+        ads = NoAds,
     )
 }

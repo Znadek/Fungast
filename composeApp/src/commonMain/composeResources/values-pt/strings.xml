@@ -45,6 +45,8 @@
     <string name="menu_guide">Guia</string>
     <string name="settings_title">Configurações</string>
     <string name="settings_theme">Tema</string>
+    <string name="settings_privacy_options">Opções de privacidade</string>
+    <string name="settings_privacy_options_desc">Consentimento para anúncios</string>
     <string name="theme_system">Igual ao telefone</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Escuro</string>
@@ -143,7 +145,7 @@
     <string name="route_discard">Descartar</string>
     <string name="guide_welcome">Boas-vindas ao Fungast</string>
     <string name="guide_start">Começar</string>
-    <string name="guide_reopen">Você pode reabrir este guia quando quiser pelo menu ⋮ → "Guia". No menu ⋮ → "Configurações" você escolhe o idioma e o tema escuro.</string>
+    <string name="guide_reopen">Você pode reabrir este guia quando quiser pelo menu ⋮ → "Guia". No menu ⋮ → "Configurações" você escolhe o idioma e o tema escuro e as opções de privacidade dos anúncios.</string>
     <string name="guide_purpose_title">Para que serve</string>
     <string name="guide_purpose_text">O Fungast é o seu caderno de locais na mata: cogumelos, castanhas, frutas silvestres, aspargos e tudo o que você colhe. Ele lembra onde ficam, o que você encontra lá e quando encontrou, e leva você de volta. Funciona até onde não há sinal.</string>
     <string name="guide_save_spot_title">Salvar um local</string>

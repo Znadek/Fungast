@@ -62,6 +62,8 @@ fun RoutesScreen(
     onRename: (Route, String) -> Unit,
     onDelete: (Route) -> Unit,
     onBack: () -> Unit,
+    /** At the bottom, under the list. */
+    adBanner: @Composable () -> Unit = {},
 ) {
     var routeToRename by remember { mutableStateOf<Route?>(null) }
     var routeToDelete by remember { mutableStateOf<Route?>(null) }
@@ -77,6 +79,7 @@ fun RoutesScreen(
                 },
             )
         },
+        bottomBar = adBanner,
     ) { innerPadding ->
         if (routes.isEmpty()) {
             Box(

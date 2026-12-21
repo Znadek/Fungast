@@ -10,8 +10,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.fungast.app.ads.Ads
 import com.fungast.app.data.RouteDao
 import com.fungast.app.data.SpotDao
 import com.fungast.app.exchange.FileExchange
@@ -63,6 +65,7 @@ fun App(
     routeRecorder: RouteRecorder,
     settings: AppSettings,
     language: AppLanguage,
+    ads: Ads,
     /** Lets the platform match what it draws itself (e.g. the status bar icons) to the app's theme. */
     onDarkThemeChange: (Boolean) -> Unit = {},
     /** Text shared to the app from another one (e.g. a Google Maps link): opens "new spot" with it. */
@@ -195,6 +198,7 @@ fun App(
                         onShowSettings = { screen = Screen.Settings },
                         onClearRouteFocus = { focusedRouteId = null },
                         onRouteMessageShown = routesViewModel::messageShown,
+                        adBanner = { ads.Banner(Modifier) },
                     )
                 }
                 Screen.AddSpot -> {
@@ -241,6 +245,7 @@ fun App(
                 }
                 Screen.Settings -> {
                     PlatformBackHandler { screen = Screen.SpotList }
+                    val privacyOptionsRequired by ads.privacyOptionsRequired.collectAsStateWithLifecycle()
                     SettingsScreen(
                         language = language.current,
                         onLanguageChange = language::set,
@@ -249,6 +254,8 @@ fun App(
                             settings.themeMode = it
                             themeMode = it
                         },
+                        privacyOptionsRequired = privacyOptionsRequired,
+                        onShowPrivacyOptions = ads::showPrivacyOptions,
                         onBack = { screen = Screen.SpotList },
                     )
                 }
@@ -266,6 +273,7 @@ fun App(
                             routesViewModel.delete(route)
                         },
                         onBack = { screen = Screen.SpotList },
+                        adBanner = { ads.Banner(Modifier) },
                     )
                 }
                 Screen.GoToSpot -> {

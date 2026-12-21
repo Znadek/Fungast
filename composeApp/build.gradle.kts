@@ -1,6 +1,13 @@
 import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
+// AdMob IDs. Release: put the real ones from the AdMob console here (now Google's test IDs).
+// Debug builds always use the test IDs, so tapping ads while testing is safe.
+val admobReleaseAppId = "ca-app-pub-3940256099942544~3347511713"
+val admobReleaseBannerId = "ca-app-pub-3940256099942544/9214589741"
+val admobTestAppId = "ca-app-pub-3940256099942544~3347511713"
+val admobTestBannerId = "ca-app-pub-3940256099942544/9214589741"
+
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.application)
@@ -35,6 +42,8 @@ kotlin {
             implementation(libs.maplibre.android)
             implementation(libs.zxing.core)
             implementation(libs.zxing.android.embedded)
+            implementation(libs.play.services.ads)
+            implementation(libs.user.messaging.platform)
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -69,6 +78,9 @@ android {
         versionCode = 3
         versionName = "1.1"
     }
+    buildFeatures {
+        buildConfig = true
+    }
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
@@ -89,7 +101,13 @@ android {
         }
     }
     buildTypes {
+        debug {
+            manifestPlaceholders["admobAppId"] = admobTestAppId
+            buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobTestBannerId\"")
+        }
         release {
+            manifestPlaceholders["admobAppId"] = admobReleaseAppId
+            buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobReleaseBannerId\"")
             signingConfigs.findByName("release")?.let { signingConfig = it }
             isMinifyEnabled = false
             proguardFiles(

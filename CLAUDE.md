@@ -14,7 +14,9 @@ bussola e mappa offline, registrare i percorsi e condividere i posti. Build, str
   tile.openstreetmap.org/OpenTopoMap: le loro regole vietano il download in blocco.
 - **Niente Google Play Services**: posizione con `LocationManager` (fused/GPS/network), QR con ZXing.
   Unica eccezione decisa: la pubblicità.
-- **Pubblicità con Google AdMob** (da implementare). Annunci personalizzati con consenso: nello
+- **Pubblicità con Google AdMob** (`Ads`, `AndroidAds`): banner adattivo in basso solo nella home
+  e nei percorsi, mai in bussola, registrazione o modifica di un posto. Gli ID veri vanno in
+  `composeApp/build.gradle.kts` (`admobRelease…`); la debug usa sempre gli ID di test. Annunci personalizzati con consenso: nello
   SEE/UK/Svizzera modulo di consenso UMP di Google prima di richiedere annunci, e "Opzioni privacy"
   in Impostazioni per cambiare la scelta. Non passare mai la posizione dell'utente ad AdMob.
   L'informativa (https://znadek.github.io/fungast/privacy.html) e i termini

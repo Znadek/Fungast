@@ -46,6 +46,8 @@
     <string name="menu_guide">Guide</string>
     <string name="settings_title">Settings</string>
     <string name="settings_theme">Theme</string>
+    <string name="settings_privacy_options">Privacy options</string>
+    <string name="settings_privacy_options_desc">Consent for advertising</string>
     <string name="theme_system">Same as phone</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
@@ -144,7 +146,7 @@
     <string name="route_discard">Discard</string>
     <string name="guide_welcome">Welcome to Fungast</string>
     <string name="guide_start">Get started</string>
-    <string name="guide_reopen">You can reopen this guide whenever you like from menu ⋮ → "Guide". In menu ⋮ → "Settings" you choose the language and the dark theme.</string>
+    <string name="guide_reopen">You can reopen this guide whenever you like from menu ⋮ → "Guide". In menu ⋮ → "Settings" you choose the language and the dark theme and the privacy options for ads.</string>
     <string name="guide_purpose_title">What it is for</string>
     <string name="guide_purpose_text">Fungast is your notebook of spots in the woods: mushrooms, chestnuts, berries, asparagus and anything else you gather. It remembers where they are, what you find there and when you found it, and takes you back there. It works even where there is no signal.</string>
     <string name="guide_save_spot_title">Saving a spot</string>

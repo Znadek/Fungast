@@ -45,6 +45,8 @@
     <string name="menu_guide">Guide</string>
     <string name="settings_title">Paramètres</string>
     <string name="settings_theme">Thème</string>
+    <string name="settings_privacy_options">Options de confidentialité</string>
+    <string name="settings_privacy_options_desc">Consentement pour la publicité</string>
     <string name="theme_system">Comme le téléphone</string>
     <string name="theme_light">Clair</string>
     <string name="theme_dark">Sombre</string>
@@ -143,7 +145,7 @@
     <string name="route_discard">Abandonner</string>
     <string name="guide_welcome">Bienvenue dans Fungast</string>
     <string name="guide_start">Commencer</string>
-    <string name="guide_reopen">Vous pouvez rouvrir ce guide à tout moment depuis le menu ⋮ → « Guide ». Dans le menu ⋮ → « Paramètres », choisissez la langue et le thème sombre.</string>
+    <string name="guide_reopen">Vous pouvez rouvrir ce guide à tout moment depuis le menu ⋮ → « Guide ». Dans le menu ⋮ → « Paramètres », choisissez la langue et le thème sombre ainsi que les options de confidentialité des annonces.</string>
     <string name="guide_purpose_title">À quoi ça sert</string>
     <string name="guide_purpose_text">Fungast est votre carnet de coins en forêt : champignons, châtaignes, baies, asperges et tout ce que vous ramassez. Il retient où ils sont, ce que vous y trouvez et quand, et vous y ramène. Il fonctionne même sans réseau.</string>
     <string name="guide_save_spot_title">Enregistrer un coin</string>

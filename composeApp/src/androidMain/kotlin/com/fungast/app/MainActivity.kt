@@ -8,6 +8,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import com.fungast.app.ads.AndroidAds
 import com.fungast.app.exchange.AndroidFileExchange
 import com.fungast.app.exchange.AndroidQrScanner
 import com.fungast.app.location.AndroidHeadingProvider
@@ -29,6 +30,7 @@ class MainActivity : ComponentActivity() {
     private val photoPicker by lazy(LazyThreadSafetyMode.NONE) {
         AndroidPhotoPicker(this, (application as FungastApplication).photoStore)
     }
+    private val ads by lazy(LazyThreadSafetyMode.NONE) { AndroidAds(this) }
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(AppLocale.wrap(newBase))
@@ -40,6 +42,7 @@ class MainActivity : ComponentActivity() {
         val database = (application as FungastApplication).database
         // Its launchers must be registered before the activity is started; application is only set from here on
         photoPicker
+        ads.gatherConsent()
         // Only on first creation: after a rotation the screen state already holds the shared link
         val sharedText = if (savedInstanceState == null) intent.sharedText() else null
         setContent {
@@ -57,6 +60,7 @@ class MainActivity : ComponentActivity() {
                 routeRecorder = routeRecorder,
                 settings = AndroidAppSettings(applicationContext),
                 language = AndroidAppLanguage(this),
+                ads = ads,
                 onDarkThemeChange = ::matchSystemBars,
                 sharedText = sharedText,
             )
