@@ -1,3 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts shown by Android outside the Compose UI: notification, QR scanner -->
 <resources>
-    <string name="app_name">Fungast</string>
+    <string name="app_name" translatable="false">Fungast</string>
+    <string name="route_recording">Recording route</string>
+    <string name="route_stop">Stop</string>
+    <string name="route_distance">Distance: %1$s</string>
+    <string name="route_waiting_gps">Waiting for GPS…</string>
+    <string name="qr_scan_prompt">Scan the spot\'s QR code</string>
 </resources>

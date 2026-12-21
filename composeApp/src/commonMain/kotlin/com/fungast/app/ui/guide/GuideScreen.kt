@@ -34,79 +34,81 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import com.fungast.app.resources.Res
+import com.fungast.app.resources.back
+import com.fungast.app.resources.close
+import com.fungast.app.resources.guide_backup_text
+import com.fungast.app.resources.guide_backup_title
+import com.fungast.app.resources.guide_find_spot_text
+import com.fungast.app.resources.guide_find_spot_title
+import com.fungast.app.resources.guide_offline_map_text
+import com.fungast.app.resources.guide_offline_map_title
+import com.fungast.app.resources.guide_photos_text
+import com.fungast.app.resources.guide_photos_title
+import com.fungast.app.resources.guide_privacy_text
+import com.fungast.app.resources.guide_privacy_title
+import com.fungast.app.resources.guide_purpose_text
+import com.fungast.app.resources.guide_purpose_title
+import com.fungast.app.resources.guide_reopen
+import com.fungast.app.resources.guide_routes_text
+import com.fungast.app.resources.guide_routes_title
+import com.fungast.app.resources.guide_save_spot_text
+import com.fungast.app.resources.guide_save_spot_title
+import com.fungast.app.resources.guide_share_qr_text
+import com.fungast.app.resources.guide_share_qr_title
+import com.fungast.app.resources.guide_start
+import com.fungast.app.resources.guide_welcome
+import com.fungast.app.resources.menu_guide
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 
-private class GuideSection(val icon: ImageVector, val title: String, val text: String)
+private class GuideSection(val icon: ImageVector, val title: StringResource, val text: StringResource)
 
 private val SECTIONS = listOf(
     GuideSection(
         Icons.Outlined.Forest,
-        "A cosa serve",
-        "Fungast è il tuo taccuino dei posti nel bosco: funghi, castagne, frutti di bosco, asparagi e " +
-            "tutto quello che raccogli. Ti ricorda dove sono, cosa ci trovi e quando l'hai trovato, e " +
-            "ti ci riporta. Funziona anche dove non c'è campo.",
+        Res.string.guide_purpose_title,
+        Res.string.guide_purpose_text,
     ),
     GuideSection(
         Icons.Filled.AddLocationAlt,
-        "Salvare un posto",
-        "Quando sei sul posto tocca \"Salva posto\": la posizione arriva dal GPS (all'aperto bastano " +
-            "pochi secondi). Dai un nome, scegli cosa si trova (anche più di una cosa) e, se vuoi, quanto se ne " +
-            "trova (poco, buono, abbondante), le date degli ultimi due ritrovamenti, delle foto e delle note.\n\n" +
-            "Da casa puoi scegliere \"Link o coordinate\" e incollare un link di Google Maps o delle " +
-            "coordinate. Oppure, in Google Maps, tieni premuto sul punto, tocca Condividi e scegli Fungast.\n\n" +
-            "Per cambiare un posto già salvato tocca la matita accanto al posto: puoi correggere tutto, " +
-            "anche la posizione (con il GPS o con un link), oppure lasciare quella attuale.",
+        Res.string.guide_save_spot_title,
+        Res.string.guide_save_spot_text,
     ),
     GuideSection(
         Icons.Outlined.Explore,
-        "Ritrovare un posto",
-        "I posti sono nell'elenco; con l'icona della mappa in alto li vedi sulla mappa: ogni " +
-            "posto mostra le icone di cosa ci si trova (🍄 funghi, 🌰 castagne, 🫐 frutti di bosco, 🌱 asparagi, " +
-            "📍 altro). Tocca la bussola accanto a un posto (\"Portami lì\"): una freccia ti indica " +
-            "direzione e distanza. Tieni il telefono in piano e lontano da oggetti metallici.",
+        Res.string.guide_find_spot_title,
+        Res.string.guide_find_spot_text,
     ),
     GuideSection(
         Icons.Outlined.Download,
-        "Mappa senza rete",
-        "Prima di partire, con la connessione, apri la mappa, avvicinati alla zona che ti interessa e " +
-            "tocca il pulsante con la freccia in basso a sinistra: quella zona resterà sul telefono e la " +
-            "mappa funzionerà anche nel bosco senza campo. Il GPS funziona comunque, anche senza rete.",
+        Res.string.guide_offline_map_title,
+        Res.string.guide_offline_map_text,
     ),
     GuideSection(
         Icons.Outlined.PhotoCamera,
-        "Foto",
-        "Sotto ogni posto c'è un riquadro con la fotocamera: scatta una foto o scegline dalla galleria. " +
-            "Tocca una foto per vederla a schermo intero, scorri per passare alle altre, e usa il cestino " +
-            "per eliminarla.",
+        Res.string.guide_photos_title,
+        Res.string.guide_photos_text,
     ),
     GuideSection(
         Icons.Outlined.Route,
-        "Registrare un percorso",
-        "Tocca l'icona del percorso in alto: Fungast registra la strada che fai, anche a schermo spento " +
-            "(lo vedi dalla notifica). Quando hai finito tocca \"Interrompi\", dai un nome al percorso e " +
-            "salvalo; se non ti serve tocca \"Annulla\" e la registrazione viene scartata. La linea del percorso sulla mappa è utile anche per tornare indietro, per esempio alla " +
-            "macchina.\n\nI percorsi salvati sono nel menu ⋮ → \"I miei percorsi\": da lì li mostri sulla " +
-            "mappa, li rinomini o li elimini.",
+        Res.string.guide_routes_title,
+        Res.string.guide_routes_text,
     ),
     GuideSection(
         Icons.Outlined.QrCode2,
-        "Passare un posto a un amico",
-        "Tocca l'icona del codice QR accanto a un posto. Il tuo amico, nel suo Fungast, apre il menu ⋮ → " +
-            "\"Ricevi posto da QR\" e inquadra il codice. Passa tutto tranne le foto.",
+        Res.string.guide_share_qr_title,
+        Res.string.guide_share_qr_text,
     ),
     GuideSection(
         Icons.Outlined.Backup,
-        "Backup e cambio di telefono",
-        "Dal menu ⋮ scegli \"Esporta backup\" (o \"con foto\", più pesante) e salva o invia il file. " +
-            "Sull'altro telefono usa \"Importa da file\": i posti che ci sono già vengono saltati. " +
-            "\"Esporta per altre app (GPX)\" serve per le app di mappe e GPS.\n\n" +
-            "In più, se è attivo sul telefono, Android salva da solo posti e foto nel backup di Google " +
-            "(senza le mappe scaricate, che si possono riscaricare).",
+        Res.string.guide_backup_title,
+        Res.string.guide_backup_text,
     ),
     GuideSection(
         Icons.Outlined.Lock,
-        "I tuoi posti restano tuoi",
-        "Niente account e niente server: i posti, le foto e i percorsi stanno solo sul tuo telefono. " +
-            "Escono solo quando li condividi tu, o nel backup di Google del tuo telefono.",
+        Res.string.guide_privacy_title,
+        Res.string.guide_privacy_text,
     ),
 )
 
@@ -117,11 +119,11 @@ fun GuideScreen(firstLaunch: Boolean, onClose: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(if (firstLaunch) "Benvenuto in Fungast" else "Guida") },
+                title = { Text(stringResource(if (firstLaunch) Res.string.guide_welcome else Res.string.menu_guide)) },
                 navigationIcon = {
                     if (!firstLaunch) {
                         IconButton(onClick = onClose) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Indietro")
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.back))
                         }
                     }
                 },
@@ -138,12 +140,12 @@ fun GuideScreen(firstLaunch: Boolean, onClose: () -> Unit) {
         ) {
             SECTIONS.forEach { GuideCard(it) }
             Text(
-                "Puoi riaprire questa guida quando vuoi dal menu ⋮ → \"Guida\".",
+                stringResource(Res.string.guide_reopen),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Button(onClick = onClose, modifier = Modifier.fillMaxWidth()) {
-                Text(if (firstLaunch) "Inizia" else "Chiudi")
+                Text(stringResource(if (firstLaunch) Res.string.guide_start else Res.string.close))
             }
         }
     }
@@ -163,9 +165,9 @@ private fun GuideCard(section: GuideSection) {
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(24.dp),
                 )
-                Text(section.title, style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(section.title), style = MaterialTheme.typography.titleMedium)
             }
-            Text(section.text, style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(section.text), style = MaterialTheme.typography.bodyMedium)
         }
     }
 }

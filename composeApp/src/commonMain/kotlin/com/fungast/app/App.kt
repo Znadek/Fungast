@@ -1,10 +1,12 @@
 package com.fungast.app
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -22,12 +24,17 @@ import com.fungast.app.map.OfflineMaps
 import com.fungast.app.photos.LocalPhotoStore
 import com.fungast.app.photos.PhotoPicker
 import com.fungast.app.photos.PhotoStore
+import com.fungast.app.resources.Res
+import com.fungast.app.resources.route_default_name
 import com.fungast.app.routes.RouteRecorder
+import com.fungast.app.settings.AppLanguage
 import com.fungast.app.settings.AppSettings
+import com.fungast.app.settings.ThemeMode
 import com.fungast.app.ui.PlatformBackHandler
 import com.fungast.app.ui.guide.GuideScreen
 import com.fungast.app.ui.routes.RoutesScreen
 import com.fungast.app.ui.routes.RoutesViewModel
+import com.fungast.app.ui.settings.SettingsScreen
 import com.fungast.app.ui.spots.AddSpotScreen
 import com.fungast.app.ui.spots.GoToSpotScreen
 import com.fungast.app.ui.spots.MapDownloadViewModel
@@ -37,8 +44,9 @@ import com.fungast.app.ui.spots.SpotsHomeScreen
 import com.fungast.app.ui.spots.SpotsViewModel
 import com.fungast.app.ui.theme.FungastTheme
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.getString
 
-private enum class Screen { SpotList, AddSpot, EditSpot, GoToSpot, Routes, Guide }
+private enum class Screen { SpotList, AddSpot, EditSpot, GoToSpot, Routes, Guide, Settings }
 
 @Composable
 fun App(
@@ -54,10 +62,20 @@ fun App(
     photoPicker: PhotoPicker,
     routeRecorder: RouteRecorder,
     settings: AppSettings,
+    language: AppLanguage,
+    /** Lets the platform match what it draws itself (e.g. the status bar icons) to the app's theme. */
+    onDarkThemeChange: (Boolean) -> Unit = {},
     /** Text shared to the app from another one (e.g. a Google Maps link): opens "new spot" with it. */
     sharedText: String? = null,
 ) {
-    FungastTheme {
+    var themeMode by remember { mutableStateOf(settings.themeMode) }
+    val darkTheme = when (themeMode) {
+        ThemeMode.SYSTEM -> isSystemInDarkTheme()
+        ThemeMode.LIGHT -> false
+        ThemeMode.DARK -> true
+    }
+    LaunchedEffect(darkTheme) { onDarkThemeChange(darkTheme) }
+    FungastTheme(darkTheme = darkTheme) {
         CompositionLocalProvider(LocalPhotoStore provides photoStore) {
             val viewModel = viewModel { SpotsViewModel(spotDao, photoStore) }
             val mapDownloadViewModel = viewModel { MapDownloadViewModel(offlineMaps) }
@@ -155,7 +173,9 @@ fun App(
                         onStartRecording = {
                             scope.launch {
                                 if (locationProvider.requestPermission()) {
-                                    routesViewModel.startRecording()
+                                    routesViewModel.startRecording { date ->
+                                        getString(Res.string.route_default_name, date)
+                                    }
                                     routeRecorder.start()
                                 } else {
                                     routesViewModel.locationPermissionDenied()
@@ -172,6 +192,7 @@ fun App(
                         },
                         onShowRoutes = { screen = Screen.Routes },
                         onShowGuide = { screen = Screen.Guide },
+                        onShowSettings = { screen = Screen.Settings },
                         onClearRouteFocus = { focusedRouteId = null },
                         onRouteMessageShown = routesViewModel::messageShown,
                     )
@@ -217,6 +238,19 @@ fun App(
                     }
                     PlatformBackHandler(onBack = closeGuide)
                     GuideScreen(firstLaunch = guideFirstLaunch, onClose = closeGuide)
+                }
+                Screen.Settings -> {
+                    PlatformBackHandler { screen = Screen.SpotList }
+                    SettingsScreen(
+                        language = language.current,
+                        onLanguageChange = language::set,
+                        themeMode = themeMode,
+                        onThemeModeChange = {
+                            settings.themeMode = it
+                            themeMode = it
+                        },
+                        onBack = { screen = Screen.SpotList },
+                    )
                 }
                 Screen.Routes -> {
                     PlatformBackHandler { screen = Screen.SpotList }

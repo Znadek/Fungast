@@ -37,9 +37,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.fungast.app.data.Route
+import com.fungast.app.resources.Res
+import com.fungast.app.resources.back
+import com.fungast.app.resources.cancel
+import com.fungast.app.resources.delete
+import com.fungast.app.resources.delete_named_question
+import com.fungast.app.resources.delete_route_text
+import com.fungast.app.resources.menu_my_routes
+import com.fungast.app.resources.rename
+import com.fungast.app.resources.route_rename_title
+import com.fungast.app.resources.route_show_on_map
+import com.fungast.app.resources.routes_empty
+import com.fungast.app.resources.save
 import com.fungast.app.ui.formatDateTime
 import com.fungast.app.ui.formatDistance
 import com.fungast.app.ui.formatDuration
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -56,10 +69,10 @@ fun RoutesScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("I miei percorsi") },
+                title = { Text(stringResource(Res.string.menu_my_routes)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Indietro")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.back))
                     }
                 },
             )
@@ -71,8 +84,7 @@ fun RoutesScreen(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    "Nessun percorso registrato.\nPer registrarne uno, tocca l'icona del percorso in alto " +
-                        "nella schermata principale.",
+                    stringResource(Res.string.routes_empty),
                     textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.bodyLarge,
                 )
@@ -104,7 +116,7 @@ fun RoutesScreen(
         var name by rememberSaveable { mutableStateOf(route.name) }
         AlertDialog(
             onDismissRequest = { routeToRename = null },
-            title = { Text("Rinomina percorso") },
+            title = { Text(stringResource(Res.string.route_rename_title)) },
             text = {
                 OutlinedTextField(value = name, onValueChange = { name = it }, singleLine = true)
             },
@@ -115,10 +127,10 @@ fun RoutesScreen(
                         routeToRename = null
                     },
                     enabled = name.isNotBlank(),
-                ) { Text("Salva") }
+                ) { Text(stringResource(Res.string.save)) }
             },
             dismissButton = {
-                TextButton(onClick = { routeToRename = null }) { Text("Annulla") }
+                TextButton(onClick = { routeToRename = null }) { Text(stringResource(Res.string.cancel)) }
             },
         )
     }
@@ -126,16 +138,16 @@ fun RoutesScreen(
     routeToDelete?.let { route ->
         AlertDialog(
             onDismissRequest = { routeToDelete = null },
-            title = { Text("Eliminare \"${route.name}\"?") },
-            text = { Text("Il percorso verrà cancellato definitivamente.") },
+            title = { Text(stringResource(Res.string.delete_named_question, route.name)) },
+            text = { Text(stringResource(Res.string.delete_route_text)) },
             confirmButton = {
                 TextButton(onClick = {
                     onDelete(route)
                     routeToDelete = null
-                }) { Text("Elimina") }
+                }) { Text(stringResource(Res.string.delete)) }
             },
             dismissButton = {
-                TextButton(onClick = { routeToDelete = null }) { Text("Annulla") }
+                TextButton(onClick = { routeToDelete = null }) { Text(stringResource(Res.string.cancel)) }
             },
         )
     }
@@ -163,13 +175,13 @@ private fun RouteItem(route: Route, onShowOnMap: () -> Unit, onRename: () -> Uni
                 )
             }
             IconButton(onClick = onShowOnMap) {
-                Icon(Icons.Outlined.Map, contentDescription = "Mostra sulla mappa")
+                Icon(Icons.Outlined.Map, contentDescription = stringResource(Res.string.route_show_on_map))
             }
             IconButton(onClick = onRename) {
-                Icon(Icons.Outlined.Edit, contentDescription = "Rinomina")
+                Icon(Icons.Outlined.Edit, contentDescription = stringResource(Res.string.rename))
             }
             IconButton(onClick = onDelete) {
-                Icon(Icons.Outlined.Delete, contentDescription = "Elimina")
+                Icon(Icons.Outlined.Delete, contentDescription = stringResource(Res.string.delete))
             }
         }
     }

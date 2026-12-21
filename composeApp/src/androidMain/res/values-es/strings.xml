@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts shown by Android outside the Compose UI: notification, QR scanner -->
+<resources>
+    <string name="route_recording">Grabando ruta</string>
+    <string name="route_stop">Detener</string>
+    <string name="route_distance">Distancia: %1$s</string>
+    <string name="route_waiting_gps">Esperando al GPS…</string>
+    <string name="qr_scan_prompt">Escanea el código QR del sitio</string>
+</resources>

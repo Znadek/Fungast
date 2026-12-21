@@ -6,20 +6,16 @@ import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationManager
 import android.os.Build
-import android.os.CancellationSignal
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.location.LocationListenerCompat
 import androidx.core.location.LocationManagerCompat
 import androidx.core.location.LocationRequestCompat
-import kotlin.coroutines.resume
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
-import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Uses the platform [LocationManager] (no Google Play Services), so it works offline
@@ -46,41 +42,11 @@ class AndroidLocationProvider(private val activity: ComponentActivity) : Locatio
         return result.await()
     }
 
-    override suspend fun currentLocation(): GeoPoint? {
-        val locationManager = activity.getSystemService(LocationManager::class.java) ?: return null
-        val providers = enabledProviders(locationManager)
-        if (providers.isEmpty()) return null
-
-        // A cold GPS start in the woods can take a while
-        val timeoutPerProvider = LOCATION_TIMEOUT_MS / providers.size
-        for (provider in providers) {
-            withTimeoutOrNull(timeoutPerProvider) { requestSingleFix(locationManager, provider) }
-                ?.let { return it.toGeoPoint() }
-        }
-        return null
-    }
-
     override fun locationUpdates(): Flow<GeoPoint> = activity.locationUpdates(UPDATE_INTERVAL_MS)
-
-    private fun enabledProviders(locationManager: LocationManager) = activity.enabledProviders(locationManager)
 
     private fun hasAnyLocationPermission() = activity.hasAnyLocationPermission()
 
-    @Suppress("MissingPermission") // Checked in currentLocation()
-    private suspend fun requestSingleFix(locationManager: LocationManager, provider: String): Location? =
-        suspendCancellableCoroutine { continuation ->
-            val cancellationSignal = CancellationSignal()
-            continuation.invokeOnCancellation { cancellationSignal.cancel() }
-            LocationManagerCompat.getCurrentLocation(
-                locationManager,
-                provider,
-                cancellationSignal,
-                ContextCompat.getMainExecutor(activity),
-            ) { location -> continuation.resume(location) }
-        }
-
     private companion object {
-        const val LOCATION_TIMEOUT_MS = 60_000L
         const val UPDATE_INTERVAL_MS = 1_000L
     }
 }

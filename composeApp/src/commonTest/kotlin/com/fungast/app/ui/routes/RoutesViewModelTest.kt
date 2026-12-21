@@ -32,17 +32,17 @@ class RoutesViewModelTest {
 
     @Test
     fun startOpensOneRouteNamedAfterTheDay() = runTest {
-        viewModel.startRecording()
-        viewModel.startRecording()
+        viewModel.startRecording { "Percorso del $it" }
+        viewModel.startRecording { "Percorso del $it" }
 
         val route = dao.routes.value.single()
-        assertTrue(route.name.startsWith("Percorso del "))
+        assertTrue(Regex("Percorso del \\d{2}/\\d{2}/\\d{4}").matches(route.name))
         assertTrue(viewModel.isRecording())
     }
 
     @Test
     fun stopSavesTheRouteUnderTheChosenName() = runTest {
-        viewModel.startRecording()
+        viewModel.startRecording { "Percorso del $it" }
         RouteTracker(dao, clock).apply {
             record(GeoPoint(46.0, 11.0, accuracyMeters = 5f))
             record(GeoPoint(46.001, 11.0, accuracyMeters = 5f))
@@ -57,7 +57,7 @@ class RoutesViewModelTest {
 
     @Test
     fun discardDeletesTheRouteBeingRecorded() = runTest {
-        viewModel.startRecording()
+        viewModel.startRecording { "Percorso del $it" }
         RouteTracker(dao, clock).apply {
             record(GeoPoint(46.0, 11.0, accuracyMeters = 5f))
             record(GeoPoint(46.001, 11.0, accuracyMeters = 5f))
@@ -72,7 +72,7 @@ class RoutesViewModelTest {
 
     @Test
     fun stopWithoutMovingSavesNothing() = runTest {
-        viewModel.startRecording()
+        viewModel.startRecording { "Percorso del $it" }
 
         viewModel.stopRecording("")
 

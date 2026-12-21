@@ -19,7 +19,14 @@ bussola e mappa offline, registrare i percorsi e condividere i posti. Build, str
 ## Lingua e stile
 
 - L'utente scrive in italiano: rispondi in italiano.
-- Testi dell'interfaccia in italiano; codice, commenti e messaggi di commit in inglese.
+- Codice, commenti e messaggi di commit in inglese.
+- Testi dell'interfaccia nelle risorse, mai scritti nel codice: `commonMain/composeResources/values*/strings.xml`
+  (`stringResource(Res.string.…)`). Lingue: italiano (`values-it`), inglese (`values`, usato anche per
+  le lingue non supportate), tedesco, francese, spagnolo, portoghese (brasiliano), polacco. Ogni testo
+  nuovo va aggiunto in tutte e 7. I testi della notifica dei percorsi e dello scanner QR sono nelle
+  risorse Android (`androidMain/res/values*/strings.xml`). Lingua e tema (chiaro/scuro) si scelgono dal menu ⋮ → "Impostazioni"
+  (`AppLanguage`; da Android 13 è anche nelle impostazioni di sistema dell'app).
+- I nomi italiani di `SpotCategory`/`SpotQuantity` (`fileLabel`) sono quelli scritti nei GPX: non tradurli.
 - Rispetta lo stile del codice esistente: commenti brevi che spiegano il *perché*, nomi espliciti.
 
 ## Architettura

@@ -59,7 +59,49 @@ import com.fungast.app.location.LocationProvider
 import com.fungast.app.location.MapLinkResult
 import com.fungast.app.location.locationFromMapLink
 import com.fungast.app.photos.PhotoPicker
+import com.fungast.app.resources.Res
+import com.fungast.app.resources.back
+import com.fungast.app.resources.cancel
+import com.fungast.app.resources.clear
+import com.fungast.app.resources.edit_spot_title
+import com.fungast.app.resources.find_date_clear
+import com.fungast.app.resources.find_date_none
+import com.fungast.app.resources.find_date_value
+import com.fungast.app.resources.gps_searching
+import com.fungast.app.resources.link_hint
+import com.fungast.app.resources.link_label
+import com.fungast.app.resources.link_network_error
+import com.fungast.app.resources.link_not_found
+import com.fungast.app.resources.link_placeholder
+import com.fungast.app.resources.link_reading
+import com.fungast.app.resources.location
+import com.fungast.app.resources.location_follows_you
+import com.fungast.app.resources.location_inaccurate
+import com.fungast.app.resources.location_permission_denied
+import com.fungast.app.resources.location_source_gps
+import com.fungast.app.resources.location_source_link
+import com.fungast.app.resources.location_source_saved
+import com.fungast.app.resources.location_unavailable
+import com.fungast.app.resources.new_spot_title
+import com.fungast.app.resources.ok
+import com.fungast.app.resources.paste
+import com.fungast.app.resources.point_accuracy
+import com.fungast.app.resources.point_altitude
+import com.fungast.app.resources.retry
+import com.fungast.app.resources.save
+import com.fungast.app.resources.spot_categories
+import com.fungast.app.resources.spot_categories_hint
+import com.fungast.app.resources.spot_categories_none
+import com.fungast.app.resources.spot_finds_optional
+import com.fungast.app.resources.spot_last_find_label
+import com.fungast.app.resources.spot_name
+import com.fungast.app.resources.spot_name_placeholder
+import com.fungast.app.resources.spot_notes
+import com.fungast.app.resources.spot_photos_optional
+import com.fungast.app.resources.spot_previous_find_label
+import com.fungast.app.resources.spot_quantity_optional
 import com.fungast.app.ui.PlatformBackHandler
+import com.fungast.app.ui.displayName
 import com.fungast.app.ui.formatDate
 import com.fungast.app.ui.formatLatLon
 import kotlin.math.roundToInt
@@ -72,6 +114,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.datetime.todayIn
+import org.jetbrains.compose.resources.stringResource
 
 sealed interface LocationState {
     data object Searching : LocationState
@@ -124,22 +167,29 @@ fun AddSpotScreen(
         )
     }
     var locationState by remember { mutableStateOf<LocationState>(LocationState.Searching) }
+    // Bumped by "Riprova" to restart the GPS updates
+    var gpsAttempt by remember { mutableStateOf(0) }
     var linkText by rememberSaveable { mutableStateOf(initialLinkText.orEmpty()) }
     var linkState by remember { mutableStateOf<LinkState>(LinkState.Empty) }
     val scope = rememberCoroutineScope()
 
-    suspend fun locate() {
-        locationState = LocationState.Searching
-        locationState = when {
-            !locationProvider.requestPermission() -> LocationState.PermissionDenied
-            else -> locationProvider.currentLocation()?.let { LocationState.Found(it) }
-                ?: LocationState.Unavailable
+    // The position follows the user until saving: a single fix taken on opening is often a coarse
+    // network one, and the user may still be walking to the spot. Switching to the link stops the GPS.
+    LaunchedEffect(source, gpsAttempt) {
+        if (source != LocationSource.GPS) return@LaunchedEffect
+        if (!locationProvider.requestPermission()) {
+            locationState = LocationState.PermissionDenied
+            return@LaunchedEffect
         }
-    }
-
-    // Switching to the link cancels a GPS search still running
-    LaunchedEffect(source) {
-        if (source == LocationSource.GPS && locationState !is LocationState.Found) locate()
+        if (locationState !is LocationState.Found) locationState = LocationState.Searching
+        val timeout = launch {
+            delay(GPS_TIMEOUT_MS)
+            if (locationState == LocationState.Searching) locationState = LocationState.Unavailable
+        }
+        locationProvider.locationUpdates().collect { locationState = LocationState.Found(it) }
+        // The updates end at once when no provider is enabled
+        timeout.cancel()
+        if (locationState !is LocationState.Found) locationState = LocationState.Unavailable
     }
 
     LaunchedEffect(linkText) {
@@ -177,10 +227,10 @@ fun AddSpotScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(if (spot != null) "Modifica posto" else "Nuovo posto") },
+                title = { Text(stringResource(if (spot != null) Res.string.edit_spot_title else Res.string.new_spot_title)) },
                 navigationIcon = {
                     IconButton(onClick = leave) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Indietro")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.back))
                     }
                 },
             )
@@ -200,7 +250,7 @@ fun AddSpotScreen(
                 onSourceChange = { source = it },
                 savedPoint = savedPoint,
                 gpsState = locationState,
-                onRetry = { scope.launch { locate() } },
+                onRetry = { gpsAttempt++ },
                 linkText = linkText,
                 onLinkTextChange = { linkText = it },
                 linkState = linkState,
@@ -209,16 +259,16 @@ fun AddSpotScreen(
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it },
-                label = { Text("Nome") },
-                placeholder = { Text("Es. Faggeta sopra il rifugio") },
+                label = { Text(stringResource(Res.string.spot_name)) },
+                placeholder = { Text(stringResource(Res.string.spot_name_placeholder)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
 
             Column {
-                Text("Cosa si trova", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(Res.string.spot_categories), style = MaterialTheme.typography.titleSmall)
                 Text(
-                    if (categories.isEmpty()) "Scegli almeno una voce" else "Puoi sceglierne più di una",
+                    stringResource(if (categories.isEmpty()) Res.string.spot_categories_none else Res.string.spot_categories_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = if (categories.isEmpty()) {
                         MaterialTheme.colorScheme.error
@@ -232,48 +282,48 @@ fun AddSpotScreen(
                     FilterChip(
                         selected = option in categories,
                         onClick = { categories = if (option in categories) categories - option else categories + option },
-                        label = { Text(option.label) },
+                        label = { Text(option.displayName()) },
                     )
                 }
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Quantità (facoltativo)", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(Res.string.spot_quantity_optional), style = MaterialTheme.typography.titleSmall)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     SpotQuantity.entries.forEach { option ->
                         FilterChip(
                             selected = option == quantity,
                             // Tapping the chosen one again clears it
                             onClick = { quantity = if (option == quantity) null else option },
-                            label = { Text(option.label) },
+                            label = { Text(option.displayName()) },
                         )
                     }
                 }
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Ritrovamenti (facoltativo)", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(Res.string.spot_finds_optional), style = MaterialTheme.typography.titleSmall)
                 FindDateField(
-                    label = "Ultimo ritrovamento",
+                    label = stringResource(Res.string.spot_last_find_label),
                     utcMillis = lastFoundMillis,
                     onChange = { lastFoundMillis = it },
                 )
                 FindDateField(
-                    label = "Penultimo ritrovamento",
+                    label = stringResource(Res.string.spot_previous_find_label),
                     utcMillis = previousFoundMillis,
                     onChange = { previousFoundMillis = it },
                 )
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Foto (facoltativo)", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(Res.string.spot_photos_optional), style = MaterialTheme.typography.titleSmall)
                 SpotPhotos(photos = photos, actions = photoActions, thumbnailSize = 72.dp)
             }
 
             OutlinedTextField(
                 value = notes,
                 onValueChange = { notes = it },
-                label = { Text("Note") },
+                label = { Text(stringResource(Res.string.spot_notes)) },
                 minLines = 3,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -288,17 +338,24 @@ fun AddSpotScreen(
                 enabled = canSave,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("Salva")
+                Text(stringResource(Res.string.save))
             }
         }
     }
 }
 
-private enum class LocationSource(val label: String) {
+private enum class LocationSource {
     /** The position already stored, offered only when editing a spot. */
-    SAVED("Attuale"),
-    GPS("GPS"),
-    LINK("Link o coordinate"),
+    SAVED,
+    GPS,
+    LINK,
+}
+
+@Composable
+private fun LocationSource.label(): String = when (this) {
+    LocationSource.SAVED -> stringResource(Res.string.location_source_saved)
+    LocationSource.GPS -> stringResource(Res.string.location_source_gps)
+    LocationSource.LINK -> stringResource(Res.string.location_source_link)
 }
 
 private sealed interface LinkState {
@@ -308,6 +365,12 @@ private sealed interface LinkState {
 }
 
 private const val LINK_DEBOUNCE_MS = 400L
+
+/** Without a fix by then the user is told to check the GPS; the updates keep running anyway. */
+private const val GPS_TIMEOUT_MS = 60_000L
+
+/** Beyond this the fix is likely from Wi-Fi or cell towers, not the GPS. */
+private const val GOOD_ACCURACY_METERS = 30f
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -324,14 +387,14 @@ private fun LocationCard(
 ) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Posizione", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(Res.string.location), style = MaterialTheme.typography.titleSmall)
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                 sources.forEachIndexed { index, option ->
                     SegmentedButton(
                         selected = option == source,
                         onClick = { onSourceChange(option) },
                         shape = SegmentedButtonDefaults.itemShape(index, sources.size),
-                    ) { Text(option.label) }
+                    ) { Text(option.label()) }
                 }
             }
             when (source) {
@@ -351,18 +414,33 @@ private fun GpsLocation(state: LocationState, onRetry: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-            Text("Ricerca del segnale GPS…")
+            Text(stringResource(Res.string.gps_searching))
         }
         LocationState.PermissionDenied ->
-            Text("Permesso di posizione negato. Concedilo per salvare il posto.")
+            Text(stringResource(Res.string.location_permission_denied))
         LocationState.Unavailable ->
-            Text("Posizione non disponibile. Controlla che il GPS sia attivo e riprova all'aperto.")
-        is LocationState.Found -> FoundPoint(state.point)
+            Text(stringResource(Res.string.location_unavailable))
+        is LocationState.Found -> {
+            FoundPoint(state.point)
+            val accuracy = state.point.accuracyMeters
+            if (accuracy == null || accuracy > GOOD_ACCURACY_METERS) {
+                Text(
+                    stringResource(Res.string.location_inaccurate),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
+            Text(
+                stringResource(Res.string.location_follows_you),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
-    if (state != LocationState.Searching) {
+    if (state == LocationState.Unavailable || state == LocationState.PermissionDenied) {
         OutlinedButton(onClick = onRetry) {
             Icon(Icons.Filled.MyLocation, contentDescription = null, modifier = Modifier.size(18.dp))
-            Text("Aggiorna posizione", modifier = Modifier.padding(start = 8.dp))
+            Text(stringResource(Res.string.retry), modifier = Modifier.padding(start = 8.dp))
         }
     }
 }
@@ -373,17 +451,17 @@ private fun LinkLocation(text: String, onTextChange: (String) -> Unit, state: Li
     OutlinedTextField(
         value = text,
         onValueChange = onTextChange,
-        label = { Text("Link Google Maps o coordinate") },
-        placeholder = { Text("https://maps.app.goo.gl/… o 45.4642, 9.19") },
+        label = { Text(stringResource(Res.string.link_label)) },
+        placeholder = { Text(stringResource(Res.string.link_placeholder)) },
         maxLines = 3,
         trailingIcon = {
             if (text.isEmpty()) {
                 IconButton(onClick = { clipboard.getText()?.text?.let(onTextChange) }) {
-                    Icon(Icons.Filled.ContentPaste, contentDescription = "Incolla")
+                    Icon(Icons.Filled.ContentPaste, contentDescription = stringResource(Res.string.paste))
                 }
             } else {
                 IconButton(onClick = { onTextChange("") }) {
-                    Icon(Icons.Filled.Clear, contentDescription = "Cancella")
+                    Icon(Icons.Filled.Clear, contentDescription = stringResource(Res.string.clear))
                 }
             }
         },
@@ -392,7 +470,7 @@ private fun LinkLocation(text: String, onTextChange: (String) -> Unit, state: Li
     val secondary = MaterialTheme.colorScheme.onSurfaceVariant
     when (state) {
         LinkState.Empty -> Text(
-            "Su Google Maps tieni premuto sul punto, tocca Condividi e copia il link.",
+            stringResource(Res.string.link_hint),
             style = MaterialTheme.typography.bodySmall,
             color = secondary,
         )
@@ -401,18 +479,12 @@ private fun LinkLocation(text: String, onTextChange: (String) -> Unit, state: Li
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-            Text("Lettura del link…")
+            Text(stringResource(Res.string.link_reading))
         }
         is LinkState.Done -> when (state.result) {
             is MapLinkResult.Found -> FoundPoint(state.result.point)
-            MapLinkResult.NotFound -> Text(
-                "Nessuna posizione nel link. Su Google Maps tieni premuto sul punto esatto " +
-                    "(compare una puntina rossa), poi Condividi.",
-            )
-            MapLinkResult.NetworkError -> Text(
-                "Per leggere i link brevi (maps.app.goo.gl) serve la connessione. " +
-                    "Senza rete puoi incollare le coordinate.",
-            )
+            MapLinkResult.NotFound -> Text(stringResource(Res.string.link_not_found))
+            MapLinkResult.NetworkError -> Text(stringResource(Res.string.link_network_error))
         }
     }
 }
@@ -421,8 +493,8 @@ private fun LinkLocation(text: String, onTextChange: (String) -> Unit, state: Li
 private fun FoundPoint(point: GeoPoint) {
     Text(formatLatLon(point.latitude, point.longitude), style = MaterialTheme.typography.bodyLarge)
     val details = listOfNotNull(
-        point.accuracyMeters?.let { "precisione ±${it.roundToInt()} m" },
-        point.altitude?.let { "altitudine ${it.roundToInt()} m" },
+        point.accuracyMeters?.let { stringResource(Res.string.point_accuracy, it.roundToInt()) },
+        point.altitude?.let { stringResource(Res.string.point_altitude, it.roundToInt()) },
     )
     if (details.isNotEmpty()) {
         Text(
@@ -442,13 +514,17 @@ private fun FindDateField(label: String, utcMillis: Long?, onChange: (Long?) -> 
         OutlinedButton(onClick = { picking = true }, modifier = Modifier.weight(1f)) {
             Icon(Icons.Outlined.CalendarMonth, contentDescription = null, modifier = Modifier.size(18.dp))
             Text(
-                "$label: ${utcMillis?.let { formatDate(utcMillisToDate(it)) } ?: "non indicato"}",
+                stringResource(
+                    Res.string.find_date_value,
+                    label,
+                    utcMillis?.let { formatDate(utcMillisToDate(it)) } ?: stringResource(Res.string.find_date_none),
+                ),
                 modifier = Modifier.padding(start = 8.dp).weight(1f),
             )
         }
         if (utcMillis != null) {
             IconButton(onClick = { onChange(null) }) {
-                Icon(Icons.Filled.Clear, contentDescription = "Togli data")
+                Icon(Icons.Filled.Clear, contentDescription = stringResource(Res.string.find_date_clear))
             }
         }
     }
@@ -469,10 +545,10 @@ private fun FindDateField(label: String, utcMillis: Long?, onChange: (Long?) -> 
                 TextButton(onClick = {
                     onChange(state.selectedDateMillis)
                     picking = false
-                }) { Text("OK") }
+                }) { Text(stringResource(Res.string.ok)) }
             },
             dismissButton = {
-                TextButton(onClick = { picking = false }) { Text("Annulla") }
+                TextButton(onClick = { picking = false }) { Text(stringResource(Res.string.cancel)) }
             },
         ) {
             DatePicker(state = state)

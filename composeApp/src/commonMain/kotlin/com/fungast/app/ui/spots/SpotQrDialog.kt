@@ -29,14 +29,21 @@ import com.fungast.app.exchange.QR_MAX_NOTES_LENGTH
 import com.fungast.app.exchange.QrCode
 import com.fungast.app.exchange.encodeQrCode
 import com.fungast.app.exchange.encodeSpotQr
+import com.fungast.app.resources.Res
+import com.fungast.app.resources.close
+import com.fungast.app.resources.qr_hint
+import com.fungast.app.resources.qr_notes_shortened
+import com.fungast.app.resources.qr_show
+import com.fungast.app.resources.qr_unavailable
 import com.fungast.app.ui.KeepScreenOn
+import org.jetbrains.compose.resources.stringResource
 
 /** Shows the spot as a QR code, for a friend to scan with Fungast. */
 @Composable
 fun ShowSpotQrButton(spot: Spot) {
     var shown by remember { mutableStateOf(false) }
     IconButton(onClick = { shown = true }) {
-        Icon(Icons.Outlined.QrCode2, contentDescription = "Mostra codice QR")
+        Icon(Icons.Outlined.QrCode2, contentDescription = stringResource(Res.string.qr_show))
     }
     if (shown) SpotQrDialog(spot, onDismiss = { shown = false })
 }
@@ -55,16 +62,16 @@ private fun SpotQrDialog(spot: Spot, onDismiss: () -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 if (code == null) {
-                    Text("Codice QR non disponibile su questo dispositivo.")
+                    Text(stringResource(Res.string.qr_unavailable))
                 } else {
                     QrImage(code, modifier = Modifier.fillMaxWidth().aspectRatio(1f))
                     Text(
-                        "Fai inquadrare il codice a chi ha Fungast: menu ⋮ → \"Ricevi posto da QR\".",
+                        stringResource(Res.string.qr_hint),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     if (spot.notes.length > QR_MAX_NOTES_LENGTH) {
                         Text(
-                            "Le note sono accorciate: per inviarle complete usa l'esportazione su file.",
+                            stringResource(Res.string.qr_notes_shortened),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -73,7 +80,7 @@ private fun SpotQrDialog(spot: Spot, onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Chiudi") }
+            TextButton(onClick = onDismiss) { Text(stringResource(Res.string.close)) }
         },
     )
 }

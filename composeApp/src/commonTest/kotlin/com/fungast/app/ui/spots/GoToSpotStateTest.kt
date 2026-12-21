@@ -22,7 +22,6 @@ import kotlinx.coroutines.test.runTest
 private class FakeLocationProvider(private val permissionGranted: Boolean = true) : LocationProvider {
     val updates = MutableSharedFlow<GeoPoint>()
     override suspend fun requestPermission() = permissionGranted
-    override suspend fun currentLocation(): GeoPoint? = null
     override fun locationUpdates(): Flow<GeoPoint> = updates
 }
 

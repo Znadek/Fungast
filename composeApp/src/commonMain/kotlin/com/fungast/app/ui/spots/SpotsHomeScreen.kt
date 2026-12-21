@@ -11,6 +11,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material.icons.outlined.FileUpload
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.PhotoLibrary
@@ -41,8 +42,41 @@ import com.fungast.app.data.Spot
 import com.fungast.app.exchange.ExportFormat
 import com.fungast.app.map.MapViewport
 import com.fungast.app.map.RouteTrack
+import com.fungast.app.resources.Res
+import com.fungast.app.resources.action_record_route
+import com.fungast.app.resources.action_save_spot
+import com.fungast.app.resources.action_show_list
+import com.fungast.app.resources.action_show_map
+import com.fungast.app.resources.exchange_all_already_saved
+import com.fungast.app.resources.exchange_import_failed
+import com.fungast.app.resources.exchange_imported
+import com.fungast.app.resources.exchange_imported_some_present
+import com.fungast.app.resources.exchange_no_spots_in_file
+import com.fungast.app.resources.exchange_nothing_to_export
+import com.fungast.app.resources.exchange_qr_already_saved
+import com.fungast.app.resources.exchange_qr_imported
+import com.fungast.app.resources.exchange_qr_invalid
+import com.fungast.app.resources.home_title
+import com.fungast.app.resources.map_download_done
+import com.fungast.app.resources.map_download_failed
+import com.fungast.app.resources.map_download_zoom_too_low
+import com.fungast.app.resources.menu_export_backup
+import com.fungast.app.resources.menu_export_backup_photos
+import com.fungast.app.resources.menu_export_gpx
+import com.fungast.app.resources.menu_guide
+import com.fungast.app.resources.menu_import
+import com.fungast.app.resources.menu_my_routes
+import com.fungast.app.resources.menu_receive_qr
+import com.fungast.app.resources.more_options
+import com.fungast.app.resources.route_discarded
+import com.fungast.app.resources.route_no_location_permission
+import com.fungast.app.resources.route_saved
+import com.fungast.app.resources.route_too_short
+import com.fungast.app.resources.settings_title
 import com.fungast.app.ui.routes.RecordingBanner
 import com.fungast.app.ui.routes.RouteMessage
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
 
 private enum class HomeMode { List, Map }
 
@@ -72,6 +106,7 @@ fun SpotsHomeScreen(
     onDiscardRecording: () -> Unit,
     onShowRoutes: () -> Unit,
     onShowGuide: () -> Unit,
+    onShowSettings: () -> Unit,
     onClearRouteFocus: () -> Unit,
     onRouteMessageShown: () -> Unit,
 ) {
@@ -83,51 +118,41 @@ fun SpotsHomeScreen(
         if (focusedRoute != null) mode = HomeMode.Map
     }
 
+    // Texts are looked up while composing, in the language the app is shown in
+    val routeMessageText = routeMessage?.let { routeMessageText(it) }
     LaunchedEffect(routeMessage) {
-        val text = when (routeMessage) {
-            is RouteMessage.Saved -> "Percorso \"${routeMessage.name}\" salvato."
-            RouteMessage.TooShort -> "Percorso troppo corto: non è stato salvato."
-            RouteMessage.Discarded -> "Percorso scartato."
-            RouteMessage.NoLocationPermission -> "Per registrare un percorso serve il permesso di posizione."
-            null -> return@LaunchedEffect
-        }
-        snackbarHostState.showSnackbar(text)
+        snackbarHostState.showSnackbar(routeMessageText ?: return@LaunchedEffect)
         onRouteMessageShown()
     }
 
+    val downloadMessageText = downloadMessageText(downloadState)
     LaunchedEffect(downloadState) {
-        val message = when (downloadState) {
-            MapDownloadState.Done -> "Area scaricata: la mappa funzionerà anche senza rete."
-            MapDownloadState.Failed -> "Download non riuscito. Controlla la connessione e riprova."
-            MapDownloadState.ZoomTooLow -> "Avvicinati alla zona che ti interessa per scaricarla."
-            else -> return@LaunchedEffect
-        }
-        snackbarHostState.showSnackbar(message)
+        snackbarHostState.showSnackbar(downloadMessageText ?: return@LaunchedEffect)
         onDownloadMessageShown()
     }
 
+    val exchangeMessageText = exchangeMessage?.let { exchangeMessageText(it) }
     LaunchedEffect(exchangeMessage) {
-        val message = exchangeMessage?.let(::exchangeMessageText) ?: return@LaunchedEffect
-        snackbarHostState.showSnackbar(message)
+        snackbarHostState.showSnackbar(exchangeMessageText ?: return@LaunchedEffect)
         onExchangeMessageShown()
     }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("I miei posti") },
+                title = { Text(stringResource(Res.string.home_title)) },
                 actions = {
                     if (recordingRoute == null) {
                         IconButton(onClick = onStartRecording) {
-                            Icon(Icons.Outlined.Route, contentDescription = "Registra percorso")
+                            Icon(Icons.Outlined.Route, contentDescription = stringResource(Res.string.action_record_route))
                         }
                     }
                     when (mode) {
                         HomeMode.List -> IconButton(onClick = { mode = HomeMode.Map }) {
-                            Icon(Icons.Outlined.Map, contentDescription = "Mostra mappa")
+                            Icon(Icons.Outlined.Map, contentDescription = stringResource(Res.string.action_show_map))
                         }
                         HomeMode.Map -> IconButton(onClick = { mode = HomeMode.List }) {
-                            Icon(Icons.AutoMirrored.Filled.ViewList, contentDescription = "Mostra elenco")
+                            Icon(Icons.AutoMirrored.Filled.ViewList, contentDescription = stringResource(Res.string.action_show_list))
                         }
                     }
                     ExchangeMenu(
@@ -136,6 +161,7 @@ fun SpotsHomeScreen(
                         onScanQr = onScanQr,
                         onShowRoutes = onShowRoutes,
                         onShowGuide = onShowGuide,
+                        onShowSettings = onShowSettings,
                     )
                 },
             )
@@ -144,7 +170,7 @@ fun SpotsHomeScreen(
             ExtendedFloatingActionButton(
                 onClick = onAddSpot,
                 icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-                text = { Text("Salva posto") },
+                text = { Text(stringResource(Res.string.action_save_spot)) },
             )
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -194,14 +220,15 @@ private fun ExchangeMenu(
     onScanQr: () -> Unit,
     onShowRoutes: () -> Unit,
     onShowGuide: () -> Unit,
+    onShowSettings: () -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
     IconButton(onClick = { expanded = true }) {
-        Icon(Icons.Filled.MoreVert, contentDescription = "Altre opzioni")
+        Icon(Icons.Filled.MoreVert, contentDescription = stringResource(Res.string.more_options))
     }
     DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
         DropdownMenuItem(
-            text = { Text("I miei percorsi") },
+            text = { Text(stringResource(Res.string.menu_my_routes)) },
             leadingIcon = { Icon(Icons.Outlined.Route, contentDescription = null) },
             onClick = {
                 expanded = false
@@ -209,7 +236,7 @@ private fun ExchangeMenu(
             },
         )
         DropdownMenuItem(
-            text = { Text("Ricevi posto da QR") },
+            text = { Text(stringResource(Res.string.menu_receive_qr)) },
             leadingIcon = { Icon(Icons.Outlined.QrCodeScanner, contentDescription = null) },
             onClick = {
                 expanded = false
@@ -217,7 +244,7 @@ private fun ExchangeMenu(
             },
         )
         DropdownMenuItem(
-            text = { Text("Esporta backup (.fungast)") },
+            text = { Text(stringResource(Res.string.menu_export_backup)) },
             leadingIcon = { Icon(Icons.Outlined.FileUpload, contentDescription = null) },
             onClick = {
                 expanded = false
@@ -225,7 +252,7 @@ private fun ExchangeMenu(
             },
         )
         DropdownMenuItem(
-            text = { Text("Esporta backup con foto (.fungast)") },
+            text = { Text(stringResource(Res.string.menu_export_backup_photos)) },
             leadingIcon = { Icon(Icons.Outlined.PhotoLibrary, contentDescription = null) },
             onClick = {
                 expanded = false
@@ -233,7 +260,7 @@ private fun ExchangeMenu(
             },
         )
         DropdownMenuItem(
-            text = { Text("Esporta per altre app (GPX)") },
+            text = { Text(stringResource(Res.string.menu_export_gpx)) },
             leadingIcon = { Icon(Icons.Outlined.Share, contentDescription = null) },
             onClick = {
                 expanded = false
@@ -241,7 +268,7 @@ private fun ExchangeMenu(
             },
         )
         DropdownMenuItem(
-            text = { Text("Importa da file") },
+            text = { Text(stringResource(Res.string.menu_import)) },
             leadingIcon = { Icon(Icons.Outlined.FileDownload, contentDescription = null) },
             onClick = {
                 expanded = false
@@ -249,7 +276,15 @@ private fun ExchangeMenu(
             },
         )
         DropdownMenuItem(
-            text = { Text("Guida") },
+            text = { Text(stringResource(Res.string.settings_title)) },
+            leadingIcon = { Icon(Icons.Outlined.Settings, contentDescription = null) },
+            onClick = {
+                expanded = false
+                onShowSettings()
+            },
+        )
+        DropdownMenuItem(
+            text = { Text(stringResource(Res.string.menu_guide)) },
             leadingIcon = { Icon(Icons.AutoMirrored.Outlined.HelpOutline, contentDescription = null) },
             onClick = {
                 expanded = false
@@ -259,18 +294,38 @@ private fun ExchangeMenu(
     }
 }
 
-internal fun exchangeMessageText(message: ExchangeMessage): String = when (message) {
-    ExchangeMessage.NothingToExport -> "Nessun posto da esportare."
-    ExchangeMessage.ImportFailed -> "File non valido: scegli un file .fungast o .gpx."
-    is ExchangeMessage.QrImported -> "Posto \"${message.spotName}\" aggiunto."
-    is ExchangeMessage.QrAlreadySaved -> "Hai già il posto \"${message.spotName}\"."
-    ExchangeMessage.QrInvalid -> "Questo codice QR non contiene un posto Fungast."
+@Composable
+private fun routeMessageText(message: RouteMessage): String = when (message) {
+    is RouteMessage.Saved -> stringResource(Res.string.route_saved, message.name)
+    RouteMessage.TooShort -> stringResource(Res.string.route_too_short)
+    RouteMessage.Discarded -> stringResource(Res.string.route_discarded)
+    RouteMessage.NoLocationPermission -> stringResource(Res.string.route_no_location_permission)
+}
+
+@Composable
+private fun downloadMessageText(state: MapDownloadState): String? = when (state) {
+    MapDownloadState.Done -> stringResource(Res.string.map_download_done)
+    MapDownloadState.Failed -> stringResource(Res.string.map_download_failed)
+    MapDownloadState.ZoomTooLow -> stringResource(Res.string.map_download_zoom_too_low)
+    else -> null
+}
+
+@Composable
+private fun exchangeMessageText(message: ExchangeMessage): String = when (message) {
+    ExchangeMessage.NothingToExport -> stringResource(Res.string.exchange_nothing_to_export)
+    ExchangeMessage.ImportFailed -> stringResource(Res.string.exchange_import_failed)
+    is ExchangeMessage.QrImported -> stringResource(Res.string.exchange_qr_imported, message.spotName)
+    is ExchangeMessage.QrAlreadySaved -> stringResource(Res.string.exchange_qr_already_saved, message.spotName)
+    ExchangeMessage.QrInvalid -> stringResource(Res.string.exchange_qr_invalid)
     is ExchangeMessage.Imported -> when {
-        message.added == 0 && message.alreadyPresent == 0 -> "Nessun posto trovato nel file."
-        message.added == 0 -> "Tutti i posti del file sono già salvati."
-        else -> {
-            val added = if (message.added == 1) "1 posto importato" else "${message.added} posti importati"
-            if (message.alreadyPresent == 0) "$added." else "$added (${message.alreadyPresent} già presenti)."
-        }
+        message.added == 0 && message.alreadyPresent == 0 -> stringResource(Res.string.exchange_no_spots_in_file)
+        message.added == 0 -> stringResource(Res.string.exchange_all_already_saved)
+        message.alreadyPresent == 0 -> pluralStringResource(Res.plurals.exchange_imported, message.added, message.added)
+        else -> pluralStringResource(
+            Res.plurals.exchange_imported_some_present,
+            message.added,
+            message.added,
+            message.alreadyPresent,
+        )
     }
 }
